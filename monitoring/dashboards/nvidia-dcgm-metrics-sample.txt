@@ -1,0 +1,330 @@
+# 原始采样（Prometheus 文本格式原样下载）：NVIDIA DCGM exporter ×3（3 台 H100 各一个）
+# 下载方式：逐 Pod port-forward podIP:8772（DOKS 的 DCGM 端口，非官方默认 9400）
+# 用途：配合 nvidia-dcgm-dashboard-annotated.md 看——指标名/标签/值的一手来源
+
+# ══════════════════════════════════════════════════════════════
+# 节点：rs-h100-pool-3tqwvx（exporter pod/do-node-agent-nvidia-dcgm-exporter-6z5s8，2026-12-08 采样）
+# ══════════════════════════════════════════════════════════════
+# HELP DCGM_FI_DEV_SM_CLOCK SM clock frequency (in MHz).
+# TYPE DCGM_FI_DEV_SM_CLOCK gauge
+DCGM_FI_DEV_SM_CLOCK{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 1980
+# HELP DCGM_FI_DEV_MEM_CLOCK Memory clock frequency (in MHz).
+# TYPE DCGM_FI_DEV_MEM_CLOCK gauge
+DCGM_FI_DEV_MEM_CLOCK{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 2619
+# HELP DCGM_FI_DEV_MEMORY_TEMP Memory temperature (in C).
+# TYPE DCGM_FI_DEV_MEMORY_TEMP gauge
+DCGM_FI_DEV_MEMORY_TEMP{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 66
+# HELP DCGM_FI_DEV_GPU_TEMP GPU temperature (in C).
+# TYPE DCGM_FI_DEV_GPU_TEMP gauge
+DCGM_FI_DEV_GPU_TEMP{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 52
+# HELP DCGM_FI_DEV_POWER_USAGE Power draw (in W).
+# TYPE DCGM_FI_DEV_POWER_USAGE gauge
+DCGM_FI_DEV_POWER_USAGE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 447.493000
+# HELP DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION Total energy consumption since boot (in mJ).
+# TYPE DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION counter
+DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 25890153543
+# HELP DCGM_FI_DEV_PCIE_REPLAY_COUNTER Total number of PCIe retries.
+# TYPE DCGM_FI_DEV_PCIE_REPLAY_COUNTER counter
+DCGM_FI_DEV_PCIE_REPLAY_COUNTER{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 158
+# HELP DCGM_FI_DEV_GPU_UTIL GPU utilization (in %).
+# TYPE DCGM_FI_DEV_GPU_UTIL gauge
+DCGM_FI_DEV_GPU_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 100
+# HELP DCGM_FI_DEV_MEM_COPY_UTIL Memory utilization (in %).
+# TYPE DCGM_FI_DEV_MEM_COPY_UTIL gauge
+DCGM_FI_DEV_MEM_COPY_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 86
+# HELP DCGM_FI_DEV_ENC_UTIL Encoder utilization (in %).
+# TYPE DCGM_FI_DEV_ENC_UTIL gauge
+DCGM_FI_DEV_ENC_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_DEC_UTIL Decoder utilization (in %).
+# TYPE DCGM_FI_DEV_DEC_UTIL gauge
+DCGM_FI_DEV_DEC_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_POWER_VIOLATION Throttling duration due to power constraints (in us).
+# TYPE DCGM_FI_DEV_POWER_VIOLATION counter
+DCGM_FI_DEV_POWER_VIOLATION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 4343621120
+# HELP DCGM_FI_DEV_THERMAL_VIOLATION Throttling duration due to thermal constraints (in us).
+# TYPE DCGM_FI_DEV_THERMAL_VIOLATION counter
+DCGM_FI_DEV_THERMAL_VIOLATION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_FB_FREE Framebuffer memory free (in MiB).
+# TYPE DCGM_FI_DEV_FB_FREE gauge
+DCGM_FI_DEV_FB_FREE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 9050
+# HELP DCGM_FI_DEV_FB_USED Framebuffer memory used (in MiB).
+# TYPE DCGM_FI_DEV_FB_USED gauge
+DCGM_FI_DEV_FB_USED{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 72028
+# HELP DCGM_FI_DEV_ECC_SBE_VOL_TOTAL Total number of single-bit volatile ECC errors.
+# TYPE DCGM_FI_DEV_ECC_SBE_VOL_TOTAL counter
+DCGM_FI_DEV_ECC_SBE_VOL_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_DBE_VOL_TOTAL Total number of double-bit volatile ECC errors.
+# TYPE DCGM_FI_DEV_ECC_DBE_VOL_TOTAL counter
+DCGM_FI_DEV_ECC_DBE_VOL_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_SBE_AGG_TOTAL Total number of single-bit persistent ECC errors.
+# TYPE DCGM_FI_DEV_ECC_SBE_AGG_TOTAL counter
+DCGM_FI_DEV_ECC_SBE_AGG_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_DBE_AGG_TOTAL Total number of double-bit persistent ECC errors.
+# TYPE DCGM_FI_DEV_ECC_DBE_AGG_TOTAL counter
+DCGM_FI_DEV_ECC_DBE_AGG_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_THRESHOLD_SRM SRAM Threshold Exceeded
+# TYPE DCGM_FI_DEV_THRESHOLD_SRM gauge
+DCGM_FI_DEV_THRESHOLD_SRM{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS Number of remapped rows for uncorrectable errors
+# TYPE DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS counter
+DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS Number of remapped rows for correctable errors
+# TYPE DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS counter
+DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ROW_REMAP_FAILURE Whether remapping of rows has failed
+# TYPE DCGM_FI_DEV_ROW_REMAP_FAILURE gauge
+DCGM_FI_DEV_ROW_REMAP_FAILURE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL Total number of NVLink bandwidth counters for all lanes.
+# TYPE DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL counter
+DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_VGPU_LICENSE_STATUS vGPU License status
+# TYPE DCGM_FI_DEV_VGPU_LICENSE_STATUS gauge
+DCGM_FI_DEV_VGPU_LICENSE_STATUS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_PROF_GR_ENGINE_ACTIVE Ratio of time the graphics engine is active.
+# TYPE DCGM_FI_PROF_GR_ENGINE_ACTIVE gauge
+DCGM_FI_PROF_GR_ENGINE_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.939195
+# HELP DCGM_FI_PROF_SM_ACTIVE The ratio of cycles an SM has at least 1 warp assigned.
+# TYPE DCGM_FI_PROF_SM_ACTIVE gauge
+DCGM_FI_PROF_SM_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.665953
+# HELP DCGM_FI_PROF_SM_OCCUPANCY The ratio of number of warps resident on an SM.
+# TYPE DCGM_FI_PROF_SM_OCCUPANCY gauge
+DCGM_FI_PROF_SM_OCCUPANCY{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.093160
+# HELP DCGM_FI_PROF_PIPE_TENSOR_ACTIVE Ratio of cycles the tensor (HMMA) pipe is active.
+# TYPE DCGM_FI_PROF_PIPE_TENSOR_ACTIVE gauge
+DCGM_FI_PROF_PIPE_TENSOR_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.017290
+# HELP DCGM_FI_PROF_DRAM_ACTIVE Ratio of cycles the device memory interface is active sending or receiving data.
+# TYPE DCGM_FI_PROF_DRAM_ACTIVE gauge
+DCGM_FI_PROF_DRAM_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.643482
+# HELP DCGM_FI_PROF_PIPE_FP64_ACTIVE Ratio of cycles the fp64 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP64_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP64_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000000
+# HELP DCGM_FI_PROF_PIPE_FP32_ACTIVE Ratio of cycles the fp32 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP32_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP32_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000242
+# HELP DCGM_FI_PROF_PIPE_FP16_ACTIVE Ratio of cycles the fp16 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP16_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP16_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000000
+# HELP DCGM_FI_PROF_PCIE_TX_BYTES Total number of bytes transmitted through PCIe TX via NVML.
+# TYPE DCGM_FI_PROF_PCIE_TX_BYTES counter
+DCGM_FI_PROF_PCIE_TX_BYTES{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 10401287
+# HELP DCGM_FI_PROF_PCIE_RX_BYTES Total number of bytes received through PCIe RX via NVML.
+# TYPE DCGM_FI_PROF_PCIE_RX_BYTES counter
+DCGM_FI_PROF_PCIE_RX_BYTES{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 35225432
+
+# ══════════════════════════════════════════════════════════════
+# 节点：rs-h100-pool-365bjs（exporter pod/do-node-agent-nvidia-dcgm-exporter-9rwhq，2026-12-08 采样）
+# ══════════════════════════════════════════════════════════════
+# HELP DCGM_FI_DEV_SM_CLOCK SM clock frequency (in MHz).
+# TYPE DCGM_FI_DEV_SM_CLOCK gauge
+DCGM_FI_DEV_SM_CLOCK{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 1980
+# HELP DCGM_FI_DEV_MEM_CLOCK Memory clock frequency (in MHz).
+# TYPE DCGM_FI_DEV_MEM_CLOCK gauge
+DCGM_FI_DEV_MEM_CLOCK{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 2619
+# HELP DCGM_FI_DEV_MEMORY_TEMP Memory temperature (in C).
+# TYPE DCGM_FI_DEV_MEMORY_TEMP gauge
+DCGM_FI_DEV_MEMORY_TEMP{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 66
+# HELP DCGM_FI_DEV_GPU_TEMP GPU temperature (in C).
+# TYPE DCGM_FI_DEV_GPU_TEMP gauge
+DCGM_FI_DEV_GPU_TEMP{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 52
+# HELP DCGM_FI_DEV_POWER_USAGE Power draw (in W).
+# TYPE DCGM_FI_DEV_POWER_USAGE gauge
+DCGM_FI_DEV_POWER_USAGE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 447.493000
+# HELP DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION Total energy consumption since boot (in mJ).
+# TYPE DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION counter
+DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 25890153543
+# HELP DCGM_FI_DEV_PCIE_REPLAY_COUNTER Total number of PCIe retries.
+# TYPE DCGM_FI_DEV_PCIE_REPLAY_COUNTER counter
+DCGM_FI_DEV_PCIE_REPLAY_COUNTER{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 158
+# HELP DCGM_FI_DEV_GPU_UTIL GPU utilization (in %).
+# TYPE DCGM_FI_DEV_GPU_UTIL gauge
+DCGM_FI_DEV_GPU_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 100
+# HELP DCGM_FI_DEV_MEM_COPY_UTIL Memory utilization (in %).
+# TYPE DCGM_FI_DEV_MEM_COPY_UTIL gauge
+DCGM_FI_DEV_MEM_COPY_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 86
+# HELP DCGM_FI_DEV_ENC_UTIL Encoder utilization (in %).
+# TYPE DCGM_FI_DEV_ENC_UTIL gauge
+DCGM_FI_DEV_ENC_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_DEC_UTIL Decoder utilization (in %).
+# TYPE DCGM_FI_DEV_DEC_UTIL gauge
+DCGM_FI_DEV_DEC_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_POWER_VIOLATION Throttling duration due to power constraints (in us).
+# TYPE DCGM_FI_DEV_POWER_VIOLATION counter
+DCGM_FI_DEV_POWER_VIOLATION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 4343621120
+# HELP DCGM_FI_DEV_THERMAL_VIOLATION Throttling duration due to thermal constraints (in us).
+# TYPE DCGM_FI_DEV_THERMAL_VIOLATION counter
+DCGM_FI_DEV_THERMAL_VIOLATION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_FB_FREE Framebuffer memory free (in MiB).
+# TYPE DCGM_FI_DEV_FB_FREE gauge
+DCGM_FI_DEV_FB_FREE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 9050
+# HELP DCGM_FI_DEV_FB_USED Framebuffer memory used (in MiB).
+# TYPE DCGM_FI_DEV_FB_USED gauge
+DCGM_FI_DEV_FB_USED{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 72028
+# HELP DCGM_FI_DEV_ECC_SBE_VOL_TOTAL Total number of single-bit volatile ECC errors.
+# TYPE DCGM_FI_DEV_ECC_SBE_VOL_TOTAL counter
+DCGM_FI_DEV_ECC_SBE_VOL_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_DBE_VOL_TOTAL Total number of double-bit volatile ECC errors.
+# TYPE DCGM_FI_DEV_ECC_DBE_VOL_TOTAL counter
+DCGM_FI_DEV_ECC_DBE_VOL_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_SBE_AGG_TOTAL Total number of single-bit persistent ECC errors.
+# TYPE DCGM_FI_DEV_ECC_SBE_AGG_TOTAL counter
+DCGM_FI_DEV_ECC_SBE_AGG_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_DBE_AGG_TOTAL Total number of double-bit persistent ECC errors.
+# TYPE DCGM_FI_DEV_ECC_DBE_AGG_TOTAL counter
+DCGM_FI_DEV_ECC_DBE_AGG_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_THRESHOLD_SRM SRAM Threshold Exceeded
+# TYPE DCGM_FI_DEV_THRESHOLD_SRM gauge
+DCGM_FI_DEV_THRESHOLD_SRM{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS Number of remapped rows for uncorrectable errors
+# TYPE DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS counter
+DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS Number of remapped rows for correctable errors
+# TYPE DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS counter
+DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ROW_REMAP_FAILURE Whether remapping of rows has failed
+# TYPE DCGM_FI_DEV_ROW_REMAP_FAILURE gauge
+DCGM_FI_DEV_ROW_REMAP_FAILURE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL Total number of NVLink bandwidth counters for all lanes.
+# TYPE DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL counter
+DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_VGPU_LICENSE_STATUS vGPU License status
+# TYPE DCGM_FI_DEV_VGPU_LICENSE_STATUS gauge
+DCGM_FI_DEV_VGPU_LICENSE_STATUS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_PROF_GR_ENGINE_ACTIVE Ratio of time the graphics engine is active.
+# TYPE DCGM_FI_PROF_GR_ENGINE_ACTIVE gauge
+DCGM_FI_PROF_GR_ENGINE_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.939195
+# HELP DCGM_FI_PROF_SM_ACTIVE The ratio of cycles an SM has at least 1 warp assigned.
+# TYPE DCGM_FI_PROF_SM_ACTIVE gauge
+DCGM_FI_PROF_SM_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.665953
+# HELP DCGM_FI_PROF_SM_OCCUPANCY The ratio of number of warps resident on an SM.
+# TYPE DCGM_FI_PROF_SM_OCCUPANCY gauge
+DCGM_FI_PROF_SM_OCCUPANCY{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.093160
+# HELP DCGM_FI_PROF_PIPE_TENSOR_ACTIVE Ratio of cycles the tensor (HMMA) pipe is active.
+# TYPE DCGM_FI_PROF_PIPE_TENSOR_ACTIVE gauge
+DCGM_FI_PROF_PIPE_TENSOR_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.017290
+# HELP DCGM_FI_PROF_DRAM_ACTIVE Ratio of cycles the device memory interface is active sending or receiving data.
+# TYPE DCGM_FI_PROF_DRAM_ACTIVE gauge
+DCGM_FI_PROF_DRAM_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.643482
+# HELP DCGM_FI_PROF_PIPE_FP64_ACTIVE Ratio of cycles the fp64 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP64_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP64_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000000
+# HELP DCGM_FI_PROF_PIPE_FP32_ACTIVE Ratio of cycles the fp32 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP32_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP32_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000242
+# HELP DCGM_FI_PROF_PIPE_FP16_ACTIVE Ratio of cycles the fp16 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP16_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP16_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000000
+# HELP DCGM_FI_PROF_PCIE_TX_BYTES Total number of bytes transmitted through PCIe TX via NVML.
+# TYPE DCGM_FI_PROF_PCIE_TX_BYTES counter
+DCGM_FI_PROF_PCIE_TX_BYTES{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 10401287
+# HELP DCGM_FI_PROF_PCIE_RX_BYTES Total number of bytes received through PCIe RX via NVML.
+# TYPE DCGM_FI_PROF_PCIE_RX_BYTES counter
+DCGM_FI_PROF_PCIE_RX_BYTES{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 35225432
+
+# ══════════════════════════════════════════════════════════════
+# 节点：rs-h100-pool-3tqwvy（exporter pod/do-node-agent-nvidia-dcgm-exporter-kb9xl，2026-12-08 采样）
+# ══════════════════════════════════════════════════════════════
+# HELP DCGM_FI_DEV_SM_CLOCK SM clock frequency (in MHz).
+# TYPE DCGM_FI_DEV_SM_CLOCK gauge
+DCGM_FI_DEV_SM_CLOCK{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 1980
+# HELP DCGM_FI_DEV_MEM_CLOCK Memory clock frequency (in MHz).
+# TYPE DCGM_FI_DEV_MEM_CLOCK gauge
+DCGM_FI_DEV_MEM_CLOCK{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 2619
+# HELP DCGM_FI_DEV_MEMORY_TEMP Memory temperature (in C).
+# TYPE DCGM_FI_DEV_MEMORY_TEMP gauge
+DCGM_FI_DEV_MEMORY_TEMP{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 66
+# HELP DCGM_FI_DEV_GPU_TEMP GPU temperature (in C).
+# TYPE DCGM_FI_DEV_GPU_TEMP gauge
+DCGM_FI_DEV_GPU_TEMP{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 52
+# HELP DCGM_FI_DEV_POWER_USAGE Power draw (in W).
+# TYPE DCGM_FI_DEV_POWER_USAGE gauge
+DCGM_FI_DEV_POWER_USAGE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 447.493000
+# HELP DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION Total energy consumption since boot (in mJ).
+# TYPE DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION counter
+DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 25890153543
+# HELP DCGM_FI_DEV_PCIE_REPLAY_COUNTER Total number of PCIe retries.
+# TYPE DCGM_FI_DEV_PCIE_REPLAY_COUNTER counter
+DCGM_FI_DEV_PCIE_REPLAY_COUNTER{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 158
+# HELP DCGM_FI_DEV_GPU_UTIL GPU utilization (in %).
+# TYPE DCGM_FI_DEV_GPU_UTIL gauge
+DCGM_FI_DEV_GPU_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 100
+# HELP DCGM_FI_DEV_MEM_COPY_UTIL Memory utilization (in %).
+# TYPE DCGM_FI_DEV_MEM_COPY_UTIL gauge
+DCGM_FI_DEV_MEM_COPY_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 86
+# HELP DCGM_FI_DEV_ENC_UTIL Encoder utilization (in %).
+# TYPE DCGM_FI_DEV_ENC_UTIL gauge
+DCGM_FI_DEV_ENC_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_DEC_UTIL Decoder utilization (in %).
+# TYPE DCGM_FI_DEV_DEC_UTIL gauge
+DCGM_FI_DEV_DEC_UTIL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_POWER_VIOLATION Throttling duration due to power constraints (in us).
+# TYPE DCGM_FI_DEV_POWER_VIOLATION counter
+DCGM_FI_DEV_POWER_VIOLATION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 4343621120
+# HELP DCGM_FI_DEV_THERMAL_VIOLATION Throttling duration due to thermal constraints (in us).
+# TYPE DCGM_FI_DEV_THERMAL_VIOLATION counter
+DCGM_FI_DEV_THERMAL_VIOLATION{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_FB_FREE Framebuffer memory free (in MiB).
+# TYPE DCGM_FI_DEV_FB_FREE gauge
+DCGM_FI_DEV_FB_FREE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 9050
+# HELP DCGM_FI_DEV_FB_USED Framebuffer memory used (in MiB).
+# TYPE DCGM_FI_DEV_FB_USED gauge
+DCGM_FI_DEV_FB_USED{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 72028
+# HELP DCGM_FI_DEV_ECC_SBE_VOL_TOTAL Total number of single-bit volatile ECC errors.
+# TYPE DCGM_FI_DEV_ECC_SBE_VOL_TOTAL counter
+DCGM_FI_DEV_ECC_SBE_VOL_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_DBE_VOL_TOTAL Total number of double-bit volatile ECC errors.
+# TYPE DCGM_FI_DEV_ECC_DBE_VOL_TOTAL counter
+DCGM_FI_DEV_ECC_DBE_VOL_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_SBE_AGG_TOTAL Total number of single-bit persistent ECC errors.
+# TYPE DCGM_FI_DEV_ECC_SBE_AGG_TOTAL counter
+DCGM_FI_DEV_ECC_SBE_AGG_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ECC_DBE_AGG_TOTAL Total number of double-bit persistent ECC errors.
+# TYPE DCGM_FI_DEV_ECC_DBE_AGG_TOTAL counter
+DCGM_FI_DEV_ECC_DBE_AGG_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_THRESHOLD_SRM SRAM Threshold Exceeded
+# TYPE DCGM_FI_DEV_THRESHOLD_SRM gauge
+DCGM_FI_DEV_THRESHOLD_SRM{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS Number of remapped rows for uncorrectable errors
+# TYPE DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS counter
+DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS Number of remapped rows for correctable errors
+# TYPE DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS counter
+DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_ROW_REMAP_FAILURE Whether remapping of rows has failed
+# TYPE DCGM_FI_DEV_ROW_REMAP_FAILURE gauge
+DCGM_FI_DEV_ROW_REMAP_FAILURE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL Total number of NVLink bandwidth counters for all lanes.
+# TYPE DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL counter
+DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_DEV_VGPU_LICENSE_STATUS vGPU License status
+# TYPE DCGM_FI_DEV_VGPU_LICENSE_STATUS gauge
+DCGM_FI_DEV_VGPU_LICENSE_STATUS{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0
+# HELP DCGM_FI_PROF_GR_ENGINE_ACTIVE Ratio of time the graphics engine is active.
+# TYPE DCGM_FI_PROF_GR_ENGINE_ACTIVE gauge
+DCGM_FI_PROF_GR_ENGINE_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.939195
+# HELP DCGM_FI_PROF_SM_ACTIVE The ratio of cycles an SM has at least 1 warp assigned.
+# TYPE DCGM_FI_PROF_SM_ACTIVE gauge
+DCGM_FI_PROF_SM_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.665953
+# HELP DCGM_FI_PROF_SM_OCCUPANCY The ratio of number of warps resident on an SM.
+# TYPE DCGM_FI_PROF_SM_OCCUPANCY gauge
+DCGM_FI_PROF_SM_OCCUPANCY{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.093160
+# HELP DCGM_FI_PROF_PIPE_TENSOR_ACTIVE Ratio of cycles the tensor (HMMA) pipe is active.
+# TYPE DCGM_FI_PROF_PIPE_TENSOR_ACTIVE gauge
+DCGM_FI_PROF_PIPE_TENSOR_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.017290
+# HELP DCGM_FI_PROF_DRAM_ACTIVE Ratio of cycles the device memory interface is active sending or receiving data.
+# TYPE DCGM_FI_PROF_DRAM_ACTIVE gauge
+DCGM_FI_PROF_DRAM_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.643482
+# HELP DCGM_FI_PROF_PIPE_FP64_ACTIVE Ratio of cycles the fp64 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP64_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP64_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000000
+# HELP DCGM_FI_PROF_PIPE_FP32_ACTIVE Ratio of cycles the fp32 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP32_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP32_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000242
+# HELP DCGM_FI_PROF_PIPE_FP16_ACTIVE Ratio of cycles the fp16 pipes are active.
+# TYPE DCGM_FI_PROF_PIPE_FP16_ACTIVE gauge
+DCGM_FI_PROF_PIPE_FP16_ACTIVE{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 0.000000
+# HELP DCGM_FI_PROF_PCIE_TX_BYTES Total number of bytes transmitted through PCIe TX via NVML.
+# TYPE DCGM_FI_PROF_PCIE_TX_BYTES counter
+DCGM_FI_PROF_PCIE_TX_BYTES{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 10401287
+# HELP DCGM_FI_PROF_PCIE_RX_BYTES Total number of bytes received through PCIe RX via NVML.
+# TYPE DCGM_FI_PROF_PCIE_RX_BYTES counter
+DCGM_FI_PROF_PCIE_RX_BYTES{gpu="0",UUID="GPU-2d0dc13c-153b-d52e-9c5e-d03856ab95a0",pci_bus_id="00000000:00:09.0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="rs-h100-pool-3tqwvx",container="modelserver",namespace="llm-d-medium1",pod="gw-qwen3-8b-decode-6b98897bdc-kxmr6"} 35225432
