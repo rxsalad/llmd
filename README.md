@@ -58,12 +58,6 @@ docs (concepts, monitoring theory, storage, roadmap) are currently Chinese-only.
 - **Scrape auth is a property of the target**, not of Prometheus: EPP /metrics demands a
   Bearer token (TokenReview + RBAC); everything else is scraped anonymously.
 
-## Warning
-
-Experiment-grade setup, not production: the LLM Gateway NodePort is intentionally
-unauthenticated for testing. Cluster IPs and endpoints in the docs are real at the time
-of writing — redact before sharing publicly.
-
 ## License
 
 [MIT](LICENSE)

@@ -55,11 +55,6 @@ llm-d/     上游 llm-d 仓库检出版（release-1.0）——仅作参考，非
 - **抓取鉴权是 target 的属性，不是 Prometheus 的**：EPP /metrics 要 Bearer token
   （TokenReview+RBAC），其余全部裸抓
 
-## 警告
-
-实验级配置，非生产：LLM Gateway 的 NodePort 为便于测试**未设认证**。文档中的
-集群 IP 与端点为写作时的真实值——公开分享前请先打码。
-
 ## 许可
 
 [MIT](LICENSE)
