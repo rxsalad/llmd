@@ -2,8 +2,8 @@
 
 > 从 basic1.md 的 0.6 节抽出独立成篇（2026-12-06 部署，全部实测可复现）。
 > 配套材料：`monitoring/`（storage/ 存储PV/SC · targets/ 平台级抓取（DCGM）· dashboards/ 适配安装工具）；实验一的观测接入在 `basic/vllm-podmonitor.yaml`（随实验生灭）。
-> 状态：已部署（2026-12-06）——Prometheus + Grafana 均 NFS 持久化；42 个面板；
-> 三层观测面全通：集群资源（Views/Global）· 推理业务（llm-d Router/vLLM）· GPU 硬件（DCGM 按节点可选）。
+> 状态：已部署（2026-12-06）——Prometheus + Grafana 均 NFS 持久化；43 个面板；
+> 三层观测面全通：集群资源（Views/Global）· 推理业务（llm-d Router/vLLM）· GPU 硬件（DCGM 按节点可选 + AMD MI325X）。
 > 第 6/7/8 节均已做"删→按文档重装"复现验证（2026-12-07）。
 
 **目录**
@@ -16,7 +16,8 @@
 - [6. 加载 llm-d 官方 Grafana dashboards](#6-加载-llm-d-官方-grafana-dashboards已完成2026-12-06)
 - [7. 手工注入社区 dashboard —— 15757](#7-手工注入社区-dashboard-15757已验证2026-12-06)
 - [8. NVIDIA GPU 监控（DCGM）](#8-nvidia-gpu-监控dcgm2026-12-06-已接入)
-- [9. 面板总览（来源清单）](#9-面板总览来源清单2026-12-06-实测)
+- [9. AMD GPU 监控（MI325X，2026-12-08 已接入）](#9-amd-gpu-监控mi325x2026-12-08-已接入)
+- [10. 面板总览（来源清单）](#10-面板总览来源清单2026-12-06-实测)
 
 ---
 
@@ -408,13 +409,64 @@ IP:端口——instance 天然是 podIP、Pod 重建会变。DCGM 自带 `Hostna
 8 个查询 matcher 同步 `Hostname=~`、图例 `{{Hostname}} · GPU{{gpu}}`——
 下拉即"节点"，选单台看单台。GPU 编号下拉只有 0（单卡节点；多卡机上才有意义）。
 
-## 9. 面板总览（来源清单，2026-12-06 实测）
+## 9. AMD GPU 监控（MI325X，2026-12-08 已接入）
+
+与第 8 节 DCGM 完全平行的三步——exporter 是 DOKS 预装的
+`do-node-agent-amd-device-metrics-exporter`（kube-system DaemonSet，MI325X 节点
+一个 Pod 3 容器），只缺名册和面板。
+
+### 9.1 与 DCGM 的两点不同（实测）
+
+| | DCGM（NVIDIA） | AMD exporter |
+|---|---|---|
+| 端口 | 8772 有名（`metrics`）→ PodMonitor 用 `port: metrics` 按名匹配 | 8772 **没命名** → 用 `targetPort: 8772` 按号直指 |
+| per-pod 归属 | exporter 经 cgroup 翻译（第 8.1 节） | **指标自带** `pod=`/`namespace=`/`hostname=` 标签（96 个指标族全带） |
+
+指标族（96 个）：利用率 `amd_gpu_gfx_activity`/`umc_activity`、显存
+`used/total_vram`、功耗 `package_power`、温度 `junction/memory_temperature`、
+时钟 `amd_gpu_clock`（system/memory/soc/fabric 分型）、ECC `ecc_correct/uncorrect_*`
+（20 个硬件块）、violations（降频/热驻留）、XGMI 链路、PCIe。
+
+### 9.2 名册 + 面板（一条命令 ×2）
+
+```bash
+# 名册（monitoring/targets/amd-podmonitor.yaml）
+kubectl apply -f monitoring/targets/amd-podmonitor.yaml
+# 面板（自建 JSON：8 面板，ConfigMap 注入——datasource 硬写 uid=prometheus，无 __inputs 坑）
+kubectl create configmap amd-gpu-dashboard \
+  --from-file=amd-gpu-dashboard.json=monitoring/dashboards/amd-gpu-dashboard.json \
+  -n monitoring --dry-run=client -o yaml | \
+  kubectl label --local -f - grafana_dashboard=1 --dry-run=client -o yaml | \
+  kubectl apply -f -
+# 卸载 = kubectl delete podmonitor/amd-gpu -n monitoring + delete cm amd-gpu-dashboard
+```
+
+面板（`amd-gpu-mi325x`，节点下拉，8 panel）：GPU 利用率 / 显存已用 vs 总量 /
+功耗 / 结点+显存温度 / system 时钟 / ECC 不可纠正错误(1h 增量) / **按 Pod 的显存占用** /
+UMC 带宽活动。
+
+`honorLabels: true` 同 DCGM 决策 2——指标自带的 `pod`/`namespace`/`hostname`
+撞名 target 标签，honor 让归属保留（这里归属是 exporter 原生的，比 DCGM 的
+cgroup 翻译更直接）。
+
+### 9.3 验证（2026-12-08 实测）
+
+```
+target: monitoring/amd-gpu up
+amd_gpu_gfx_activity：1 条序列，hostname=rs-mi325x-pool-3tyz3m，
+  pod=gw-qwen3-32b-decode-...（per-pod 归属 ✓），值 100%（正在跑 32B 推理）
+Grafana API：面板 amd-gpu-mi325x 已加载（sidecar 日志 Writing ✓），8 panel + node 变量
+```
+
+面板变量下拉有 MI325X 节点名；32B Pod 显存占用可直接在"按 Pod"面板看到。
+
+## 10. 面板总览（来源清单，2026-12-06 实测）
 
 | 来源 | 数量 | 前缀 | 内容 |
 |---|---|---|---|
 | promstack chart 预置 | 28 | `promstack-kube-prometheus-*` | K8s 官方面板：集群总览、节点/Pod 资源、**PV Usage**（可看我们的 NFS PV）、控制面（apiserver/etcd 等）、组件自身 |
 | llm-d 官方加载 | 12 | `llm-d-*` | Router/vLLM Overview/Performance/Diagnostic 四个本实验用；其余 8 个（batch/sglang/TPU/P-D）为后续实验预留，**暂无数据**（无对应指标源） |
-| 手工注入 | 2 | `k8s-views-global`、`nvidia-dcgm-dashboard` | 集群资源总览（15757，第 7 节）；GPU 监控（12239，第 8 节） |
+| 手工注入 | 3 | `k8s-views-global`、`nvidia-dcgm-dashboard`、`amd-gpu-dashboard` | 集群资源总览（15757，第 7 节）；NVIDIA GPU（12239 适配，第 8 节）；AMD GPU（自建，第 9 节） |
 
 机制共同点：都是 monitoring ns 里带 `grafana_dashboard` 标签的 ConfigMap，sidecar
 自动发现加载（`kubectl get cm -n monitoring -l grafana_dashboard=1` 可数）——重启不丢、
