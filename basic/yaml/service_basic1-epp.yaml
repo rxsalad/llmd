@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: basic1
+    meta.helm.sh/release-namespace: llm-d-basic1
+  creationTimestamp: "2026-12-06T18:26:22Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: basic1-epp
+    app.kubernetes.io/version: v1.0.0
+  name: basic1-epp
+  namespace: llm-d-basic1
+  resourceVersion: "3266523"
+  uid: ab6484ce-41c0-4440-bb27-24ffb27c76fe
+spec:
+  clusterIP: 10.100.67.203
+  clusterIPs:
+  - 10.100.67.203
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - appProtocol: kubernetes.io/h2c
+    name: grpc-ext-proc
+    port: 9002
+    protocol: TCP
+    targetPort: 9002
+  - name: http-metrics
+    port: 9090
+    protocol: TCP
+    targetPort: 9090
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8081
+  selector:
+    llm-d-router-gateway: basic1-epp
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

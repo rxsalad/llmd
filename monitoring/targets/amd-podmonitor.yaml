@@ -1,0 +1,33 @@
+# PodMonitor：AMD GPU 指标采集（MI325X 节点，DOKS 的 amd-device-metrics-exporter）
+#
+# 与 DCGM（NVIDIA，见 monitoring.md 第 8 节）平行——同一个 PodMonitor 模式：
+# exporter 是 DOKS 预装的 DaemonSet（kube-system），只缺"名册"（抓取声明）。
+#
+# 两个与 DCGM 不同的点（实测）：
+#   ① exporter 容器端口没命名（containerPort 8772 无 name）→ PodMonitor 的
+#      port 字段（按名匹配）用不了，改用 targetPort: 8772（按号直指）
+#   ② 指标自带 per-pod 归属（pod=/namespace=/hostname=，比 DCGM 全）
+#      → honorLabels: true 让归属保留（同 DCGM 决策 2，撞名防 exported_pod）
+#
+# 用法：
+#   kubectl apply -f monitoring/targets/amd-podmonitor.yaml
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: amd-gpu
+  namespace: monitoring            # 与 Prometheus Operator 同 ns
+  labels:
+    release: promstack
+spec:
+  namespaceSelector:
+    matchNames:
+      - kube-system                # exporter 在 kube-system
+  selector:
+    matchLabels:
+      app: do-node-agent-amd-device-metrics-exporter
+  podMetricsEndpoints:
+    - interval: 15s
+      path: /metrics
+      targetPort: 8772             # 端口无名字，按号直指（DCGM 是 port: metrics 按名）
+      honorLabels: true            # 指标自带 pod/namespace/hostname——防撞名变 exported_pod

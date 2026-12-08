@@ -1,0 +1,176 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"llm-d.ai/accelerator-variant":"gpu","llm-d.ai/accelerator-vendor":"nvidia","llm-d.ai/guide":"qwen3b","llm-d.ai/model":"Qwen2.5-3B","llm-d.ai/role":"decode"},"name":"qwen3b-decode","namespace":"llm-d-basic1"},"spec":{"replicas":2,"selector":{"matchLabels":{"llm-d.ai/accelerator-variant":"gpu","llm-d.ai/accelerator-vendor":"nvidia","llm-d.ai/guide":"qwen3b","llm-d.ai/model":"Qwen2.5-3B","llm-d.ai/role":"decode"}},"template":{"metadata":{"labels":{"llm-d.ai/accelerator-variant":"gpu","llm-d.ai/accelerator-vendor":"nvidia","llm-d.ai/guide":"qwen3b","llm-d.ai/model":"Qwen2.5-3B","llm-d.ai/role":"decode"}},"spec":{"containers":[{"args":["Qwen/Qwen2.5-3B","--disable-access-log-for-endpoints=/health,/metrics,/v1/models","--tensor-parallel-size=1","--enable-auto-tool-choice","--tool-call-parser=hermes","--gpu-memory-utilization=0.9","--shutdown-timeout=45"],"command":["vllm","serve"],"env":[{"name":"HF_TOKEN","valueFrom":{"secretKeyRef":{"key":"HF_TOKEN","name":"llm-d-hf-token"}}},{"name":"HF_HOME","value":"/root/.cache/huggingface"}],"image":"docker.io/vllm/vllm-openai:v0.31.0","lifecycle":{"preStop":{"exec":{"command":["/bin/sleep","15"]}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/health","port":"modelserver"},"periodSeconds":10,"timeoutSeconds":5},"name":"modelserver","ports":[{"containerPort":8000,"name":"modelserver","protocol":"TCP"}],"readinessProbe":{"failureThreshold":3,"httpGet":{"path":"/v1/models","port":"modelserver"},"periodSeconds":5,"timeoutSeconds":2},"resources":{"limits":{"cpu":"16","memory":"64Gi","nvidia.com/gpu":1},"requests":{"cpu":"8","memory":"48Gi","nvidia.com/gpu":1}},"startupProbe":{"failureThreshold":120,"httpGet":{"path":"/v1/models","port":"modelserver"},"initialDelaySeconds":15,"periodSeconds":30,"timeoutSeconds":5},"volumeMounts":[{"mountPath":"/root/.cache/huggingface","name":"hf-cache"},{"mountPath":"/dev/shm","name":"shm"},{"mountPath":"/.cache","name":"torch-compile-cache"},{"mountPath":"/.triton","name":"triton-cache"},{"mountPath":"/.config","name":"vllm-config"}]}],"nodeSelector":{"doks.digitalocean.com/gpu-brand":"nvidia","doks.digitalocean.com/gpu-model":"h100"},"serviceAccountName":"qwen3b-sa","terminationGracePeriodSeconds":75,"tolerations":[{"effect":"NoSchedule","key":"nvidia.com/gpu","operator":"Exists"}],"volumes":[{"hostPath":{"path":"/root/.cache/huggingface","type":"DirectoryOrCreate"},"name":"hf-cache"},{"emptyDir":{"medium":"Memory","sizeLimit":"8Gi"},"name":"shm"},{"emptyDir":{},"name":"torch-compile-cache"},{"emptyDir":{},"name":"triton-cache"},{"emptyDir":{},"name":"vllm-config"}]}}}}
+  creationTimestamp: "2026-12-06T18:31:32Z"
+  generation: 1
+  labels:
+    llm-d.ai/accelerator-variant: gpu
+    llm-d.ai/accelerator-vendor: nvidia
+    llm-d.ai/guide: qwen3b
+    llm-d.ai/model: Qwen2.5-3B
+    llm-d.ai/role: decode
+  name: qwen3b-decode
+  namespace: llm-d-basic1
+  resourceVersion: "3269539"
+  uid: 85beeb4a-36b4-4718-abd0-2686190ba541
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      llm-d.ai/accelerator-variant: gpu
+      llm-d.ai/accelerator-vendor: nvidia
+      llm-d.ai/guide: qwen3b
+      llm-d.ai/model: Qwen2.5-3B
+      llm-d.ai/role: decode
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        llm-d.ai/accelerator-variant: gpu
+        llm-d.ai/accelerator-vendor: nvidia
+        llm-d.ai/guide: qwen3b
+        llm-d.ai/model: Qwen2.5-3B
+        llm-d.ai/role: decode
+    spec:
+      containers:
+      - args:
+        - Qwen/Qwen2.5-3B
+        - --disable-access-log-for-endpoints=/health,/metrics,/v1/models
+        - --tensor-parallel-size=1
+        - --enable-auto-tool-choice
+        - --tool-call-parser=hermes
+        - --gpu-memory-utilization=0.9
+        - --shutdown-timeout=45
+        command:
+        - vllm
+        - serve
+        env:
+        - name: HF_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: HF_TOKEN
+              name: llm-d-hf-token
+        - name: HF_HOME
+          value: /root/.cache/huggingface
+        image: docker.io/vllm/vllm-openai:v0.31.0
+        imagePullPolicy: IfNotPresent
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sleep
+              - "15"
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: modelserver
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: modelserver
+        ports:
+        - containerPort: 8000
+          name: modelserver
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v1/models
+            port: modelserver
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: "16"
+            memory: 64Gi
+            nvidia.com/gpu: "1"
+          requests:
+            cpu: "8"
+            memory: 48Gi
+            nvidia.com/gpu: "1"
+        startupProbe:
+          failureThreshold: 120
+          httpGet:
+            path: /v1/models
+            port: modelserver
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /root/.cache/huggingface
+          name: hf-cache
+        - mountPath: /dev/shm
+          name: shm
+        - mountPath: /.cache
+          name: torch-compile-cache
+        - mountPath: /.triton
+          name: triton-cache
+        - mountPath: /.config
+          name: vllm-config
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        doks.digitalocean.com/gpu-brand: nvidia
+        doks.digitalocean.com/gpu-model: h100
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: qwen3b-sa
+      serviceAccountName: qwen3b-sa
+      terminationGracePeriodSeconds: 75
+      tolerations:
+      - effect: NoSchedule
+        key: nvidia.com/gpu
+        operator: Exists
+      volumes:
+      - hostPath:
+          path: /root/.cache/huggingface
+          type: DirectoryOrCreate
+        name: hf-cache
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 8Gi
+        name: shm
+      - emptyDir: {}
+        name: torch-compile-cache
+      - emptyDir: {}
+        name: triton-cache
+      - emptyDir: {}
+        name: vllm-config
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-12-06T18:35:29Z"
+    lastUpdateTime: "2026-12-06T18:35:29Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-06T18:31:32Z"
+    lastUpdateTime: "2026-12-06T18:35:29Z"
+    message: ReplicaSet "qwen3b-decode-6d4769fbc7" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 1
+  readyReplicas: 2
+  replicas: 2
+  terminatingReplicas: 0
+  updatedReplicas: 2

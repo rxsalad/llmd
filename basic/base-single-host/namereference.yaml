@@ -1,0 +1,13 @@
+# 名字引用修正规则（拷贝自 .../single-host/default/namereference.yaml，增加中文注释）
+# 作用：kustomize 配置——告诉它哪些字段是"对其他资源的引用"，
+# 上层 namePrefix 改名后，这些引用必须同步改，否则 Deployment 会引用不存在的 SA。
+
+nameReference:
+  - kind: ServiceAccount
+    fieldSpecs:
+      - path: spec/template/spec/serviceAccountName   # Deployment → SA 的引用
+        kind: Deployment
+  - kind: ResourceClaimTemplate
+    fieldSpecs:
+      - path: spec/template/spec/resourceClaims/resourceClaimTemplateName  # DRA 资源声明引用（GPU 新分配方式）
+        kind: Deployment

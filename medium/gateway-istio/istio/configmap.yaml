@@ -1,0 +1,39 @@
+# parametersRef 指向的 ConfigMap——Deployment 和 Service 的参数都写在这里
+# name 必须与 Gateway yaml 的 parametersRef.name 一致
+# data.deployment → 专属 Envoy Deployment 的资源配置
+# data.service → Service 类型（默认 ClusterIP，外部访问需要建独立的 NodePort Service）
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: medium1-inference-gateway
+  labels:
+    app.kubernetes.io/gateway: medium1-inference-gateway
+    app.kubernetes.io/component: inference-gateway
+data:
+  deployment: |
+    spec:
+      template:
+        spec:
+          containers:
+          - name: istio-proxy
+            args:
+              - proxy
+              - router
+              - --domain
+              - $(POD_NAMESPACE).svc.cluster.local
+              - --proxyLogLevel
+              - warn
+              - --proxyComponentLogLevel
+              - misc:warn
+              - --log_output_level
+              - default:warn
+            resources:
+              limits:
+                cpu: "8"
+                memory: 16Gi
+              requests:
+                cpu: 2
+                memory: 4Gi
+  service: |
+    spec:
+      type: ClusterIP

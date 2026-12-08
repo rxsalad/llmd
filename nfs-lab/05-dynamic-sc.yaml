@@ -1,0 +1,14 @@
+# 方式四：动态 SC（v4.11.0 工作版，实测踩坑后收敛的参数）
+# 坑①②③见 README：subDirPattern/mountOptions 放 parameters 无效；
+# 自造模板会被字面量创建——所以这里不写 subDir，默认=PV 名（pvc-uid），天然隔离
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: nfs-dynamic
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 10.100.0.12
+  share: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a
+mountOptions: [nconnect=8, hard]     # SC 顶层字段，不是 parameters！
+reclaimPolicy: Retain
+volumeBindingMode: Immediate

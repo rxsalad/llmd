@@ -1,0 +1,14 @@
+# Istio 特定的 Gateway patch（名字必须与 base/gateway.yaml 的 metadata.name 一致，kustomize 按 name 匹配 patch）
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: medium1-inference-gateway
+  labels:
+    istio.io/enable-inference-extproc: "true"    # 开启 GAIE ext_proc（调 EPP）
+spec:
+  gatewayClassName: "istio"                        # 由 istiod 管（不与 Cilium 的 GatewayClass 冲突）
+  infrastructure:
+    parametersRef:                                 # 按这个 ConfigMap 的参数建专属 Envoy 实例
+      name: medium1-inference-gateway
+      group: ""
+      kind: ConfigMap

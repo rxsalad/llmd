@@ -1,0 +1,70 @@
+## Router chart 的通用底座 values（Standalone 和 Gateway 两种 chart 共用）
+## 用法：chart 专属 / 指南专属的覆盖层用额外的 -f 叠加在其上（后者覆盖前者）
+## 拷贝自 llm-d/guides/recipes/router/base.values.yaml，加了中文注释，供学习
+
+router:
+  epp:
+    # EPP 副本数：1 个决策器足够（决策是 O(1) 查表+打分，很轻）
+    replicas: 1
+    # EPP 日志级别：v=2（klog 风格）
+    flags:
+      v: 2
+    # EPP 调度插件配置文件名（内容见 ConfigMap，具体文件可被上层 values 覆盖，
+    # optimized-baseline.values.yaml 会把它换成 optimized-baseline-plugins.yaml）
+    pluginsConfigFile: "default-plugins.yaml"
+    # 资源：请求 4 CPU / 8Gi 内存，内存上限 16Gi（不设 CPU limit，避免限流抖动）
+    resources:
+      requests:
+        cpu: "4"
+        memory: 8Gi
+      limits:
+        memory: 16Gi
+
+  inferencePool:
+    # EPP 无响应时网关/代理的行为：FailOpen=绕过 EPP 直接转发（保可用性），
+    # 另一个选项 FailClose=拒绝请求（保正确性）
+    failureMode: "FailOpen"
+
+  modelServers:
+    # 与模型服务器（vLLM）之间的协议：http 或 grpc
+    protocol: http # http, grpc
+
+  proxy:
+    # 数据面代理类型：envoy（默认）或 agentgateway（Envoy 的替代品）
+    # 想用 agentgateway 时在上层 values 覆盖，或 --set router.proxy.proxyType=agentgateway
+    proxyType: envoy
+
+    # Envoy sidecar 的启动参数。覆盖 chart 默认值的原因：
+    # 默认 --log-level trace（高负载下开销很大）且不设 --concurrency
+    # （Envoy 会按硬件核数起 worker 线程，超出 cgroup 的 CPU 配额）。
+    # --concurrency 8 与下面的资源配额匹配；trace 级日志在高 QPS 下会烧掉
+    # sidecar 相当比例的 CPU。
+    args:
+      - "--service-node"
+      - "envoy-sidecar"           # 节点标识
+      - "--log-level"
+      - "warn"                     # 日志级别 warn（替代默认的 trace）
+      - "--concurrency"
+      - "8"                        # 8 个 worker 线程（替代默认的硬件核数）
+      - "--drain-strategy"
+      - "immediate"                # 滚动更新时立即开始排水
+      - "--drain-time-s"
+      - "60"                       # 排水宽限期 60 秒（在途请求处理完）
+      - "-c"
+      - "/etc/envoy/envoy.yaml"    # 配置文件路径
+    # Envoy sidecar 的资源配额：与 EPP 对称（4 CPU / 8Gi，内存上限 16Gi）
+    resources:
+      requests:
+        cpu: "4"
+        memory: 8Gi
+      limits:
+        memory: 16Gi
+
+  # 分布式追踪（OpenTelemetry）：
+  # 采样策略 parentbased_traceidratio、采样率 0.1（10% 请求被追踪），
+  # OTLP endpoint 指向本机 4317（集群里需自部署 collector 才真正生效）
+  tracing:
+    otelExporterEndpoint: "http://localhost:4317"
+    sampling:
+      sampler: "parentbased_traceidratio"
+      samplerArg: "0.1"

@@ -1,0 +1,25 @@
+# Grafana 的 NFS 持久化存储（静态供给）
+# 与 prometheus-nfs-pv 同源：同一个 NFS 服务器、同一个 SC（prometheus-nfs，
+# no-provisioner 占位）——一个 SC 名下可以有多个静态 PV，PVC 按容量/模式匹配到
+# 尚未 Bound 的那块（prometheus 那块 50Gi 已被绑走，grafana 的 PVC 会落到这块）。
+# 存的内容：Grafana 的 SQLite 库 + 面板/用户/数据源配置（几 GB 封顶，10Gi 富余）。
+# 权限：export 下 grafana/ 已 chmod 0777（Grafana 容器以 uid 472 运行，非 root +
+# root_squash 下 0777 才可写）。
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: grafana-nfs-pv
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteMany
+    - ReadWriteOnce          # PVC 字面匹配必需（grafana chart 的 PVC 默认 RWO）
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: prometheus-nfs    # 复用同一个占位 SC
+  mountOptions:
+    - nconnect=8
+    - hard
+  nfs:
+    server: 10.100.0.12
+    path: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a/grafana

@@ -1,0 +1,17 @@
+# StorageClass prometheus-nfs —— 静态供给的"占位"StorageClass
+#
+# 为什么需要：Prometheus Operator 校验 volumeClaimTemplate 引用的 storageClass
+# 必须真实存在（报错 "storage class prometheus-nfs does not exist"）。
+# 但我们用静态 PV（prometheus-nfs-pv），没有动态 provisioner——
+# 标准解法：provisioner: kubernetes.io/no-provisioner（K8s 官方为静态供给保留的名字）。
+#
+# 效果链路：PVC 指名 prometheus-nfs → SC 声明"无动态供给" → 调度器只找
+# **已存在**的同名静态 PV → 绑到 prometheus-nfs-pv（NFS）。绝不会去"创建"卷。
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: prometheus-nfs
+provisioner: kubernetes.io/no-provisioner    # 官方保留名：声明无动态供给
+reclaimPolicy: Retain                          # 与 PV 一致；PVC 删后 PV 不回收
+volumeBindingMode: WaitForFirstConsumer
+# 等第一个消费者（Prometheus STS Pod）出现才绑定——静态供给的推荐模式

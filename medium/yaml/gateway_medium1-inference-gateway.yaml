@@ -1,0 +1,78 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"gateway.networking.k8s.io/v1","kind":"Gateway","metadata":{"annotations":{},"labels":{"istio.io/enable-inference-extproc":"true"},"name":"medium1-inference-gateway","namespace":"llm-d-medium1"},"spec":{"gatewayClassName":"istio","infrastructure":{"parametersRef":{"group":"","kind":"ConfigMap","name":"medium1-inference-gateway"}},"listeners":[{"allowedRoutes":{"namespaces":{"from":"All"}},"name":"default","port":80,"protocol":"HTTP"}]}}
+  creationTimestamp: "2026-12-08T17:35:53Z"
+  generation: 1
+  labels:
+    istio.io/enable-inference-extproc: "true"
+  name: medium1-inference-gateway
+  namespace: llm-d-medium1
+  resourceVersion: "4313533"
+  uid: 10c5e448-0826-431b-92fc-9d1152ac369a
+spec:
+  gatewayClassName: istio
+  infrastructure:
+    parametersRef:
+      group: ""
+      kind: ConfigMap
+      name: medium1-inference-gateway
+  listeners:
+  - allowedRoutes:
+      namespaces:
+        from: All
+    name: default
+    port: 80
+    protocol: HTTP
+status:
+  addresses:
+  - type: Hostname
+    value: medium1-inference-gateway-istio.llm-d-medium1.svc.cluster.local
+  conditions:
+  - lastTransitionTime: "2026-12-08T17:35:53Z"
+    message: Resource accepted
+    observedGeneration: 1
+    reason: Accepted
+    status: "True"
+    type: Accepted
+  - lastTransitionTime: "2026-12-08T17:35:54Z"
+    message: Resource programmed, assigned to service(s) medium1-inference-gateway-istio.llm-d-medium1.svc.cluster.local:80
+    observedGeneration: 1
+    reason: Programmed
+    status: "True"
+    type: Programmed
+  listeners:
+  - attachedRoutes: 2
+    conditions:
+    - lastTransitionTime: "2026-12-08T17:35:53Z"
+      message: No errors found
+      observedGeneration: 1
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-12-08T17:35:53Z"
+      message: No errors found
+      observedGeneration: 1
+      reason: NoConflicts
+      status: "False"
+      type: Conflicted
+    - lastTransitionTime: "2026-12-08T17:35:53Z"
+      message: No errors found
+      observedGeneration: 1
+      reason: Programmed
+      status: "True"
+      type: Programmed
+    - lastTransitionTime: "2026-12-08T17:35:53Z"
+      message: No errors found
+      observedGeneration: 1
+      reason: ResolvedRefs
+      status: "True"
+      type: ResolvedRefs
+    name: default
+    supportedKinds:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+    - group: gateway.networking.k8s.io
+      kind: GRPCRoute

@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"llm-d.ai/guide":"qwen3b"},"name":"qwen3b-nodeport","namespace":"llm-d-basic1"},"spec":{"ports":[{"name":"http","nodePort":30080,"port":80,"targetPort":8081}],"selector":{"llm-d-router-gateway":"basic1-epp"},"type":"NodePort"}}
+  creationTimestamp: "2026-12-06T18:43:48Z"
+  labels:
+    llm-d.ai/guide: qwen3b
+  name: qwen3b-nodeport
+  namespace: llm-d-basic1
+  resourceVersion: "3272186"
+  uid: 5dbcd961-76f1-4436-9140-9d06e61792da
+spec:
+  clusterIP: 10.100.73.7
+  clusterIPs:
+  - 10.100.73.7
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http
+    nodePort: 30080
+    port: 80
+    protocol: TCP
+    targetPort: 8081
+  selector:
+    llm-d-router-gateway: basic1-epp
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

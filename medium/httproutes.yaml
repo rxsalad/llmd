@@ -1,0 +1,41 @@
+# HTTPRoute：Gateway 的分池规则（每池一条，与 InferencePool 一一对应）
+# 匹配条件：header X-Gateway-Base-Model-Name（由 IPP 从请求体 model 字段注入）
+# backendRef 的 group: inference.networking.k8s.io 是 GAIE 扩展——
+# 没有它 backend 只认 Service（这是 istiod 能把 EPP 接成 ext_proc ② 目标的前提）
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: qwen3-8b-route
+  namespace: llm-d-medium1
+spec:
+  parentRefs:
+    - name: medium1-inference-gateway
+  rules:
+    - matches:
+        - headers:
+            - name: X-Gateway-Base-Model-Name
+              value: Qwen/Qwen3-8B
+      backendRefs:
+        - group: inference.networking.k8s.io
+          kind: InferencePool
+          name: gw-qwen3-8b
+---
+# HTTPRoute：Qwen3-32B 的请求路由到 gw-qwen3-32b InferencePool
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: qwen3-32b-route
+  namespace: llm-d-medium1
+spec:
+  parentRefs:
+    - name: medium1-inference-gateway
+  rules:
+    - matches:
+        - headers:
+            - name: X-Gateway-Base-Model-Name
+              value: Qwen/Qwen3-32B
+      backendRefs:
+        - group: inference.networking.k8s.io
+          kind: InferencePool
+          name: gw-qwen3-32b
+

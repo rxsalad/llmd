@@ -1,0 +1,32 @@
+# PodMonitor：llm-d-medium1 的 EPP 指标采集（Gateway 模式 Router 面板的数据源）
+#
+# 为什么需要：llm-d Router Dashboard 查的是 EPP 的 llm-d_router_* 指标——
+# Gateway 版 chart（llm-d-router-gateway）没有 monitoring 开关（standalone 版有
+# router.monitoring.prometheus.enabled，Gateway 版实测无此 key），不建名册
+# → Prometheus 不抓 → Router 面板全空。
+#
+# 为什么是 PodMonitor 不是 ServiceMonitor：两个池的 EPP Service 标签各不相同
+# （app.kubernetes.io/name=<池名>-epp），没有公共 label 可选；而 Pod 有公共标签
+# llm-d.ai/igw-mode=llm-d-router-gateway——一条规则覆盖所有池的 EPP，以后加池不用改。
+#
+# 用法：
+#   kubectl apply -f medium/targets/epp-podmonitor-medium1.yaml
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: epp-medium1
+  namespace: monitoring
+  labels:
+    release: promstack
+spec:
+  namespaceSelector:
+    matchNames:
+      - llm-d-medium1
+  selector:
+    matchLabels:
+      llm-d.ai/igw-mode: llm-d-router-gateway   # 所有池的 EPP Pod 公共标签
+  podMetricsEndpoints:
+    - interval: 15s
+      path: /metrics
+      port: metrics        # EPP Pod 端口名（9090）

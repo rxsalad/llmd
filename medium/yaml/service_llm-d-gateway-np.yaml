@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"llm-d-gateway-np","namespace":"llm-d-medium1"},"spec":{"ports":[{"name":"http","nodePort":30080,"port":80,"targetPort":80}],"selector":{"gateway.networking.k8s.io/gateway-name":"medium1-inference-gateway"},"type":"NodePort"}}
+  creationTimestamp: "2026-12-08T17:35:54Z"
+  name: llm-d-gateway-np
+  namespace: llm-d-medium1
+  resourceVersion: "4313507"
+  uid: d9d87c8e-3baf-495d-b9f1-0c8f7fe9eaca
+spec:
+  clusterIP: 10.100.65.172
+  clusterIPs:
+  - 10.100.65.172
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http
+    nodePort: 30080
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    gateway.networking.k8s.io/gateway-name: medium1-inference-gateway
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

@@ -1,0 +1,6 @@
+# Gateway recipe 的 base 层——定义通用的 Gateway 骨架
+# 名字 llm-d-inference-gateway 写死在这里，上层（istio overlay）按 name 匹配 patch
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - gateway.yaml

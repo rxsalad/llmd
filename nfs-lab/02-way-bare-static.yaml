@@ -1,0 +1,54 @@
+# 方式二：裸静态——PV/PVC 都用 storageClassName: ""（显式空串=裸绑定约定）
+# 实测点：
+# - PVC(500Mi) 绑到比它大的 PV(1Gi)：绑定只要求 PV 容量 ≥ 请求
+# - 第二个 PVC(100Mi, 同空 SC) 永久 Pending：1 个 PV 只绑 1 个 PVC，
+#   与剩余容量无关（绑定是整体让渡）——文件里含该 PVC 的注释段，apply 即可复现
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lab-bare-pv
+spec:
+  capacity: {storage: 1Gi}
+  accessModes: [ReadWriteMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 10.100.0.12
+    path: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a/nfslab/bare
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lab-bare-pvc
+  namespace: nfs-lab
+spec:
+  accessModes: [ReadWriteMany]
+  resources: {requests: {storage: 500Mi}}
+  storageClassName: ""
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bare-user
+  namespace: nfs-lab
+spec:
+  restartPolicy: Never
+  containers:
+  - name: w
+    image: busybox
+    command: ["sh","-c","echo bare-$(date +%s) > /data/hello.txt && sleep 300"]
+    volumeMounts: [{name: d, mountPath: /data}]
+  volumes:
+  - name: d
+    persistentVolumeClaim: {claimName: lab-bare-pvc}
+---
+# 复现"1 PV 只绑 1 PVC"：apply 后此 PVC 永久 Pending
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lab-bare-pvc-2
+  namespace: nfs-lab
+spec:
+  accessModes: [ReadWriteMany]
+  resources: {requests: {storage: 100Mi}}   # 比剩余容量小也没用——PV 已整体让渡
+  storageClassName: ""

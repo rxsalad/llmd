@@ -1,0 +1,104 @@
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: basic1
+      meta.helm.sh/release-namespace: llm-d-basic1
+    creationTimestamp: "2026-12-06T18:26:21Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: basic1-epp
+      app.kubernetes.io/version: v1.0.0
+    name: basic1-epp-non-sa
+    namespace: llm-d-basic1
+    resourceVersion: "3266516"
+    uid: a2f4e1e8-9097-4a5e-9116-c296cbd18ab9
+  rules:
+  - apiGroups:
+    - llm-d.ai
+    resources:
+    - inferenceobjectives
+    - inferencemodelrewrites
+    verbs:
+    - get
+    - watch
+    - list
+  - apiGroups:
+    - inference.networking.k8s.io
+    resources:
+    - inferencepools
+    verbs:
+    - get
+    - watch
+    - list
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: basic1
+      meta.helm.sh/release-namespace: llm-d-basic1
+    creationTimestamp: "2026-12-06T18:26:21Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: basic1-epp
+      app.kubernetes.io/version: v1.0.0
+    name: basic1-epp-sa
+    namespace: llm-d-basic1
+    resourceVersion: "3266517"
+    uid: 995fda84-de7a-40e5-8dc9-1df55ec231da
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - pods
+    verbs:
+    - get
+    - watch
+    - list
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: basic1
+      meta.helm.sh/release-namespace: llm-d-basic1
+    creationTimestamp: "2026-12-06T18:26:22Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+    name: basic1-epp-non-sa
+    namespace: llm-d-basic1
+    resourceVersion: "3266518"
+    uid: 31ccb9ae-38c0-4892-b875-bf44167fec51
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: basic1-epp-non-sa
+  subjects:
+  - kind: ServiceAccount
+    name: basic1-epp
+    namespace: llm-d-basic1
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: basic1
+      meta.helm.sh/release-namespace: llm-d-basic1
+    creationTimestamp: "2026-12-06T18:26:22Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+    name: basic1-epp-sa
+    namespace: llm-d-basic1
+    resourceVersion: "3266520"
+    uid: 91e86135-f691-481f-aaf3-2e2ada53831a
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: basic1-epp-sa
+  subjects:
+  - kind: ServiceAccount
+    name: basic1-epp
+    namespace: llm-d-basic1
+kind: List
+metadata:
+  resourceVersion: ""

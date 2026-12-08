@@ -1,0 +1,25 @@
+# 模型权重共享缓存 PV —— 指向 NFS 上已有的 HF 缓存（方案 B：零下载）
+# 注意：这不是新建子目录，而是直接挂 h100-server 维护的 HF 缓存根
+# /workspace/data/hf（内含 models--Qwen--Qwen3-8B，约 16G）——
+# 实验值换来的捷径：两个 vLLM 副本零下载直接加载。
+# 容量 30Gi：与 prometheus-nfs 名下另两块（50/10）拉开容量差，best-fit 不会错配。
+# 权限：目录/文件由 h100-server（root→nobody）创建，vLLM 容器 root 在
+# root_squash 下同为 nobody → 同属主可写；写锁由 HF hub 的 .locks 机制处理。
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hf-cache-nfs-pv
+spec:
+  capacity:
+    storage: 30Gi
+  accessModes:
+    - ReadWriteMany
+    - ReadWriteOnce          # PVC 字面匹配必需
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: prometheus-nfs    # 复用同一占位 SC（no-provisioner）
+  mountOptions:
+    - nconnect=8
+    - hard
+  nfs:
+    server: 10.100.0.12
+    path: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a/hf

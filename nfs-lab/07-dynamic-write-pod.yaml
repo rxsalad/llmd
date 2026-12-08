@@ -1,0 +1,20 @@
+# 动态 PVC 的消费方式与静态完全相同——Pod 只认 claimName
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dyn-user
+  namespace: nfs-lab
+spec:
+  restartPolicy: Never
+  containers:
+  - name: w
+    image: busybox
+    command: ["sh","-c","echo dyn-a-$(date +%s) > /a/w.txt; echo dyn-b-$(date +%s) > /b/w.txt; sleep 300"]
+    volumeMounts:
+    - {name: va, mountPath: /a}
+    - {name: vb, mountPath: /b}
+  volumes:
+  - name: va
+    persistentVolumeClaim: {claimName: dyn-a}
+  - name: vb
+    persistentVolumeClaim: {claimName: dyn-b}

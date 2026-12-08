@@ -1,0 +1,51 @@
+# 模型映射 ConfigMap —— 给 IPP 注册"认识哪些模型"
+#
+# 本质：把 API 请求体参数（model 字段）映射为 HTTP header（X-Gateway-Base-Model-Name）。
+# Envoy 不读请求体（只认 HTTP header/path），所以 IPP 做"body → header"的翻译，
+# 让 Envoy/HTTPRoute 能按请求内容路由。
+#
+# 数据流：
+#   请求 body：{"model": "Qwen/Qwen3-8B", "prompt": "..."}     ← API 参数（Envoy 不读）
+#       ↓ IPP 读 body
+#       ↓ 查本 ConfigMap 查找表：model 名 → baseModel
+#       ↓ 注入 header
+#   X-Gateway-Base-Model-Name: Qwen/Qwen3-8B                   ← HTTP header（Envoy 路由用）
+#       ↓ HTTPRoute 按 header 匹配 → 选 InferencePool
+#
+# 对 base model：model 值 = baseModel 值（原样映射，但不可省——IPP 只对"认识"的模型注入
+# header，不认识的模型不注入 → HTTPRoute 不匹配 → 404）。
+# 对 LoRA adapter（以后）：adapter 名映射到 baseModel——多个 adapter 共享一个 base 池。
+#
+# 机制：IPP watch 带 inference.llm-d.ai/ipp-managed=true 标签的 ConfigMap，
+# 自动建立查找表。ConfigMap 名字随意（唯一即可），label 和 data.baseModel 是关键。
+#
+# 用法：
+#   kubectl apply -f medium/model-mapping-configmaps.yaml -n ${NAMESPACE}
+#
+# 注意：
+#   - 每个模型一个 ConfigMap（baseModel 不同）
+#   - label 必须是 inference.llm-d.ai/ipp-managed: "true"（IPP 靠此发现）
+#   - baseModel 与 API 请求的 model 字段一致
+#   - 模型名必须全局唯一（跨所有 InferencePool）
+#   - ⚠️ kubectl apply 一定要带 -n ${NAMESPACE}（漏了会落到 default ns——踩过）
+
+---
+# 模型 A：Qwen3-8B
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qwen3-8b-model-mapping
+  labels:
+    inference.llm-d.ai/ipp-managed: "true"
+data:
+  baseModel: "Qwen/Qwen3-8B"
+---
+# 模型 B：Qwen3-32B
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qwen3-32b-model-mapping
+  labels:
+    inference.llm-d.ai/ipp-managed: "true"
+data:
+  baseModel: "Qwen/Qwen3-32B"

@@ -1,0 +1,26 @@
+# vLLM 的 PodMonitor —— 抓模型服务器指标进 Prometheus
+#
+# 为什么用 PodMonitor 而非 ServiceMonitor：模型服务器没有专属 Service
+# （流量入口是 Router 的 Service），PodMonitor 直接按 label 选 Pod 更自然。
+# selector 与 InferencePool 的入池标签一致（llm-d.ai/guide=qwen3b），
+# 副本扩缩时新 Pod 自动被抓。
+# 抓的指标（vLLM /metrics）：Prefix cache hit rate、KV cache usage、
+# Running/Waiting requests、生成吞吐——实验三在 Grafana 看的核心曲线。
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: qwen3b-vllm
+  namespace: monitoring          # PodMonitor 必须与 Prometheus 同 ns（operator 选择器约定）
+  labels:
+    release: promstack           # 与 promstack 的选择器兼容（0.6 已关 NilUsesHelmValues，此标签为双保险）
+spec:
+  namespaceSelector:
+    matchNames:
+      - llm-d-basic1             # 目标 Pod 在实验 ns
+  selector:
+    matchLabels:
+      llm-d.ai/guide: qwen3b     # 入池标签 = 抓取对象
+  podMetricsEndpoints:
+    - port: modelserver          # 底座定义的端口名（8000）
+      path: /metrics
+      interval: 15s

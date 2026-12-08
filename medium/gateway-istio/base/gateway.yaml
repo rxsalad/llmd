@@ -1,0 +1,23 @@
+# Gateway 的 base 定义——通用骨架（不含 provider 特定配置）
+# 名字 medium1-inference-gateway 写死在这里；所有资源名（Deployment/Service/Pod label）都从它派生
+#
+# 代理部署模型：本对象只是声明；istiod 按 spec 翻译并创建专属基础设施——
+#   专属 Envoy Deployment + Service（名字约定 = Gateway 名 + "-istio"，排障对号用），
+#   ownership 链：Gateway ← ownerRef ← Deployment ← ReplicaSet ← Pod
+#   （删 Gateway 对象 → istiod 级联回收这些资源）。
+#   专属实例让推理网关与通用 mesh 隔离；多个 Gateway 也可共用同一 ingressgateway
+#   （istiod 在同一 Envoy 配独立 listener），llm-d recipe 选择了专属实例模式。
+#   注意：Gateway spec 里没有 Pod/Deployment 名字——资源名全是 istiod 派生的，
+#   真正的关联靠 ownerRef（回收链）和 Pod label（Service selector），不靠名字。
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: medium1-inference-gateway
+spec:
+  listeners:
+    - port: 80
+      protocol: HTTP
+      name: default
+      allowedRoutes:
+        namespaces:
+          from: All

@@ -1,0 +1,38 @@
+# 独立 NodePort Service —— Gateway 的外部暴露通道
+#
+# 为什么存在：llm-d istio recipe 的 Gateway Service 默认 ClusterIP（不对外）。
+# 不改 recipe（零侵入），建独立 NodePort Service 做外部入口。
+#
+# 原理：selector 选中 Gateway Pod 的 label（istiod 自动打的），使流量路由到
+# Gateway 的 Envoy 代理 Pod:80。已有的 ClusterIP Service 保持不动。
+#
+# 关联机制（为什么这个 selector 可靠）：
+#   Pod 名字是 K8s Deployment 机制生成的（<Deployment>-<hash>-<随机>），随时会变；
+#   Pod label gateway.networking.k8s.io/gateway-name 才是稳定标识（istiod 打的）。
+#   所以 Pod 重建后名字变了，本 Service 照样选中它——selector 匹配 label，不匹配名字。
+#
+# 用法：
+#   kubectl apply -f medium/gateway-nodeport-svc.yaml -n ${NAMESPACE}
+#
+# 卸载：kubectl delete svc llm-d-gateway-np -n ${NAMESPACE}
+#
+# 踩坑背景：
+#   - 直接 patch 已有 Service → istiod reconcile 会冲回（Gateway 的
+#     infrastructure.parametersRef 即 ConfigMap 控制了 Service spec）
+#   - 改 ConfigMap → 侵入 recipe（升级时可能被覆盖）
+#   - 独立 Service = 最干净的第三种方案
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-d-gateway-np
+  namespace: llm-d-medium1
+spec:
+  type: NodePort
+  selector:
+    gateway.networking.k8s.io/gateway-name: medium1-inference-gateway  # istiod 给 Gateway Pod 打的 label
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80      # Gateway Envoy 的监听端口
+      nodePort: 30080     # 外部访问：http://<任一节点外网IP>:30080

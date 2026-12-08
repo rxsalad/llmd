@@ -1,0 +1,23 @@
+# 方式三：带占位 SC 的静态——生产在用（prometheus/grafana 同款）
+# 完整三件套见 basic/monitor/prometheus-nfs-{sc,pv}.yaml + operator 自动建的 PVC
+# 这里只放骨架；与方式二的差异：专属名匹配（防误绑）+ 策略挂载点
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: lab-sc-static
+provisioner: kubernetes.io/no-provisioner   # 占位声明："不造卷，PV 必须已存在"
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer      # 静态下仍生效的策略
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lab-sc-static-pv
+spec:
+  capacity: {storage: 1Gi}
+  accessModes: [ReadWriteMany, ReadWriteOnce]   # 字面匹配：RWO/RWX 都要列
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: lab-sc-static              # 户口：只服务指名 PVC
+  nfs:
+    server: 10.100.0.12
+    path: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a/nfslab/sc

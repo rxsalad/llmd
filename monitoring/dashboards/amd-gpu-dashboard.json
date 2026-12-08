@@ -1,0 +1,352 @@
+{
+ "uid": "amd-gpu-mi325x",
+ "title": "AMD GPU (MI325X) Exporter Dashboard",
+ "tags": [
+  "amd",
+  "gpu",
+  "llm-d"
+ ],
+ "timezone": "",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "30s",
+ "time": {
+  "from": "now-3h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "node",
+    "label": "节点",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "query": "label_values(amd_gpu_gfx_activity, hostname)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "current": {
+     "selected": true,
+     "text": [
+      "All"
+     ],
+     "value": [
+      "$__all"
+     ]
+    },
+    "allValue": ".*"
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "GPU 利用率 (GFX Activity)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "amd_gpu_gfx_activity{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} · GPU{{gpu_id}}"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "显存 已用/总量 (VRAM)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 8,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "amd_gpu_used_vram{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} 已用"
+    },
+    {
+     "refId": "B",
+     "expr": "amd_gpu_total_vram{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} 总量"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "功耗 (Package Power)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 16,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "watt"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "amd_gpu_package_power{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} · GPU{{gpu_id}}"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "温度 (Junction / Memory)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "amd_gpu_junction_temperature{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} 结温(hotspot)"
+    },
+    {
+     "refId": "B",
+     "expr": "amd_gpu_memory_temperature{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} 显存(HBM)"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "时钟 (System Clock，8 时钟域取最大)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 8,
+    "y": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "MHz"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "max by (hostname, gpu_id) (amd_gpu_clock{hostname=~\"$node\",clock_type=\"system\"})",
+     "legendFormat": "{{hostname}} · GPU{{gpu_id}}"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "ECC 不可纠正错误 (增量)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 16,
+    "y": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "increase(amd_gpu_ecc_uncorrect_total{hostname=~\"$node\"}[1h])",
+     "legendFormat": "{{hostname}} · GPU{{gpu_id}}"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "按 Pod 的显存占用",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 16
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "amd_gpu_used_vram{hostname=~\"$node\",pod!=\"\"}",
+     "legendFormat": "{{namespace}}/{{pod}}"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "UMC (显存带宽) 活动",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 8,
+    "y": 16
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "amd_gpu_umc_activity{hostname=~\"$node\"}",
+     "legendFormat": "{{hostname}} · GPU{{gpu_id}}"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+# 本实验的模型服务器 patch（方案 B：Qwen3-8B + NFS 共享 HF 缓存）
+# 与官方 patch 的差异及原因：
+# - 模型 Qwen/Qwen3-8B：NFS 缓存现成有（/workspace/data/hf），零下载
+# - 加回 --reasoning-parser=qwen3（Qwen3 有 thinking 模式；Qwen2.5 才需要删）
+# - TP=1、1 GPU：8B 单卡绰绰有余（bf16 约 16G，H100 80G）
+# - 模型缓存用 NFS PVC（hf-cache，静态供给见 basic/storage/）替代 hostPath：
+#   多副本/新节点零下载——即官方 model-cache 组件要求的 RWX 场景
+# - toleration + nodeSelector：DOKS GPU taint 官方配方没有，必须自带
+# - 资源调小随模型规模；args 数组在 SMP 中整体替换，不改动项也要完整抄写
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: decode
+spec:
+  replicas: 2
+  template:
+    spec:
+      nodeSelector:
+        doks.digitalocean.com/gpu-brand: nvidia
+        doks.digitalocean.com/gpu-model: h100
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: modelserver
+          command: ["vllm", "serve"]
+          args:
+            - "Qwen/Qwen3-8B"
+            - "--disable-access-log-for-endpoints=/health,/metrics,/v1/models"
+            - "--tensor-parallel-size=1"
+            - "--enable-auto-tool-choice"
+            - "--tool-call-parser=hermes"
+            - "--reasoning-parser=qwen3"
+            - "--gpu-memory-utilization=0.9"
+            - "--shutdown-timeout=45"
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: llm-d-hf-token
+                  key: HF_TOKEN
+            # HF 缓存指向 NFS 共享卷（见 volumes），两个副本零下载直接加载
+            - name: HF_HOME
+              value: /workspace/data/hf
+          resources:
+            limits:
+              cpu: '16'
+              memory: 64Gi
+              nvidia.com/gpu: 1
+            requests:
+              cpu: '8'
+              memory: 48Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - mountPath: /workspace/data/hf   # NFS 共享 HF 缓存（Qwen3-8B 现成在内）
+              name: hf-cache
+            - mountPath: /dev/shm
+              name: shm
+            - mountPath: /.cache
+              name: torch-compile-cache
+            - mountPath: /.triton
+              name: triton-cache
+            - mountPath: /.config
+              name: vllm-config
+          startupProbe:
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 120
+          livenessProbe:
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+      volumes:
+        - name: hf-cache                   # NFS 共享缓存（方案 B 核心）
+          persistentVolumeClaim:
+            claimName: hf-cache            # basic/storage/hf-cache-pvc.yaml，需先 apply
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+        - name: torch-compile-cache
+          emptyDir: {}
+        - name: triton-cache
+          emptyDir: {}
+        - name: vllm-config
+          emptyDir: {}

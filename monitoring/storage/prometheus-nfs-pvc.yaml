@@ -1,0 +1,26 @@
+# Prometheus 的 PVC —— 参考（通常无需手动 apply！）
+#
+# 机制：kube-prometheus-stack 的 Prometheus 以 StatefulSet 形态运行，其
+# volumeClaimTemplate 会让 operator **自动创建**这个 PVC——名字由 STS 语义拼出：
+#   <Prometheus CR 名>-<volumeClaimTemplate 名>-<pod 序号>
+#   = prometheus-promstack-kube-prometheus-prometheus-db-prometheus-promstack-kube-prometheus-prometheus-0
+# （实测全名更长：volumeClaimTemplate 名整段重复了一次——以 basic1.md 0.6 实际结果为准）
+#
+# 绑定链路：PVC 指定 storageClassName: prometheus-nfs → 该名字没有动态 provisioner
+# → 调度器只能在同名静态 PV 里找 → 唯一匹配 = prometheus-nfs-pv（见 prometheus-nfs-pv.yaml）
+# → Bound 后 Prometheus 的 /prometheus 数据落 NFS 的 prometheus/ 目录。
+#
+# 什么时候手动用本文件：绕过 helm/operator 裸跑 Prometheus 的场景，或排障时
+# 想验证 PVC 形态。手动 apply 与 operator 自动创建字段一致时互不干扰。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus-promstack-kube-prometheus-prometheus-db-prometheus-promstack-kube-prometheus-prometheus-0  # 实测名
+  namespace: monitoring      # promstack 部署在 monitoring ns，PVC 必须同 ns
+spec:
+  accessModes:
+    - ReadWriteOnce          # operator 默认请求 RWO；PV 侧须**字面列出** RWO（踩坑③：RWX 不推断满足 RWO）
+  resources:
+    requests:
+      storage: 50Gi          # 与 PV 容量一致；NFS 上只是逻辑配额
+  storageClassName: prometheus-nfs   # ← 关键：指名绑定静态 NFS PV

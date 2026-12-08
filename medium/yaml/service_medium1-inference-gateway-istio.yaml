@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-12-08T17:35:53Z"
+  labels:
+    gateway.istio.io/managed: istio.io-gateway-controller
+    gateway.networking.k8s.io/gateway-class-name: istio
+    gateway.networking.k8s.io/gateway-name: medium1-inference-gateway
+    istio.io/enable-inference-extproc: "true"
+  name: medium1-inference-gateway-istio
+  namespace: llm-d-medium1
+  ownerReferences:
+  - apiVersion: gateway.networking.k8s.io/v1
+    kind: Gateway
+    name: medium1-inference-gateway
+    uid: 10c5e448-0826-431b-92fc-9d1152ac369a
+  resourceVersion: "4313482"
+  uid: 227d4138-5932-4d3d-884b-be9c2f390cec
+spec:
+  clusterIP: 10.100.77.92
+  clusterIPs:
+  - 10.100.77.92
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: PreferDualStack
+  ports:
+  - appProtocol: tcp
+    name: status-port
+    port: 15021
+    protocol: TCP
+    targetPort: 15021
+  - appProtocol: http
+    name: default
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    gateway.networking.k8s.io/gateway-name: medium1-inference-gateway
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

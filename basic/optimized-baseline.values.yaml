@@ -1,0 +1,42 @@
+## optimized-baseline 配方对 llm-d Router 的覆盖层
+## 叠加在 base.values.yaml 之上（helm -f 后者覆盖前者）
+## 拷贝自 llm-d/guides/optimized-baseline/router/optimized-baseline.values.yaml，加了中文注释，供学习
+
+router:
+  # 额外暴露的 Service 端口：80 → 转到 Envoy 的 8081
+  # 这就是第 5 步 curl 验证时访问的入口端口
+  extraServicePorts:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8081
+
+  epp:
+    # 把 EPP 的插件配置从默认文件换成 optimized-baseline-plugins.yaml（内容内联在下面）
+    pluginsConfigFile: "optimized-baseline-plugins.yaml"
+    pluginsCustomConfig:
+      optimized-baseline-plugins.yaml: |
+        apiVersion: llm-d.ai/v1
+        kind: EndpointPickerConfig
+        # 插件都用内置默认值运行：prefix-cache-affinity-filter 的
+        # peakPrefillThroughput 默认值 (15928) 是针对本指南参考环境
+        # （Qwen3-32B on H100 80GB, TP=2）标定的。
+        # 换硬件/模型时要用 guides/recipes/router/calibration 自己测量再设置。
+        plugins:
+        # 生产者（收集状态）：
+        - type: approx-prefix-cache-producer    # 近似估计各 Pod 的前缀缓存内容（"哪些前缀在哪个 Pod"）
+        - type: inflight-load-producer          # 采集各 Pod 的在途请求负载（queue depth、running requests 等）
+        # 过滤器 + 打分器（决策链）：
+        - type: prefix-cache-affinity-filter     # 按请求前缀过滤出"缓存亲和"的候选 Pod
+        - type: token-load-scorer               # 对候选 Pod 按 token 负载打分，选最优
+        schedulingProfiles:
+        - name: default                         # 默认调度 profile：先 affinity 过滤 → 再负载打分
+          plugins:
+          - pluginRef: prefix-cache-affinity-filter
+          - pluginRef: token-load-scorer
+
+  modelServers:
+    # InferencePool 用这个 label selector 纳入 vLLM Pod
+    # ——第 4 步部署的模型服务器 Pod 必须带这个标签才能入池
+    matchLabels:
+      llm-d.ai/guide: "optimized-baseline"

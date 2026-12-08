@@ -1,0 +1,20 @@
+# Qwen3-8B 模型服务器（NVIDIA H100，2 副本 TP=1）
+# 底座+组件模式同 basic/modelserver-qwen3-8b，仅入池标签和副本数不同
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../llm-d/guides/recipes/modelserver/base/single-host/default
+components:
+  - ../../llm-d/guides/recipes/modelserver/components/images/gpu-vllm/release
+  - ../../llm-d/guides/recipes/modelserver/components/graceful-shutdown
+namePrefix: gw-qwen3-8b-
+labels:
+  - pairs:
+      llm-d.ai/guide: gw-qwen3-8b        # 入池标签（与 InferencePool selector 匹配）
+      llm-d.ai/model: Qwen3-8B
+      llm-d.ai/accelerator-variant: gpu
+      llm-d.ai/accelerator-vendor: nvidia
+    includeSelectors: true
+    includeTemplates: true
+patches:
+  - path: patch-vllm.yaml

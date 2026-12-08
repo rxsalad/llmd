@@ -1,0 +1,20 @@
+# 动态 PVC×2：同 SC 下各得独立子目录（实测默认子目录名=pvc-<uid>）
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dyn-a
+  namespace: nfs-lab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+  storageClassName: nfs-dynamic
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dyn-b
+  namespace: nfs-lab
+spec:
+  accessModes: [ReadWriteMany]      # 模式不同也行——PV 按请求生成，不像静态要预先匹配
+  resources: {requests: {storage: 2Gi}}
+  storageClassName: nfs-dynamic

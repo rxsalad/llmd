@@ -1,0 +1,29 @@
+# PodMonitor：llm-d-medium1 的 vLLM 模型服务器（decode Pod）指标采集
+#
+# 与 monitoring ns 的 qwen3b-vllm（basic1 用）平行——那个只盯 llm-d-basic1 + guide=qwen3b，
+# 不覆盖 medium1 的 Pod（标签 gw-qwen3-8b / gw-qwen3-32b）。
+#
+# 选择器用 llm-d.ai/role=decode（不用 guide 标签）：两个池的 vLLM Pod 一条规则全覆盖，
+# 以后加第三个模型池也不用改这里。
+#
+# 用法：
+#   kubectl apply -f medium/targets/vllm-podmonitor-medium1.yaml
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: vllm-medium1
+  namespace: monitoring            # 必须与 Prometheus Operator 同 ns（release: promstack 是 operator 的 selector）
+  labels:
+    release: promstack
+spec:
+  namespaceSelector:
+    matchNames:
+      - llm-d-medium1
+  podMetricsEndpoints:
+    - interval: 15s
+      path: /metrics
+      port: modelserver            # vLLM 指标端口（decode Pod 命名一致）
+  selector:
+    matchLabels:
+      llm-d.ai/role: decode        # 只选 vLLM decode Pod；EPP/IPP/Gateway Envoy 的指标走其它通道

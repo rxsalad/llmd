@@ -1,0 +1,37 @@
+# Prometheus 的 NFS 持久化存储（静态供给）
+#
+# 背景：集群外有 NFS 服务器 10.100.0.12（与节点同 VPC 网段 10.100.0.x，非 droplet、
+# 非 DOKS 托管服务），export 根路径 /35310957/d0effffa-.../（= h100-server Pod 里
+# 挂载的 /workspace/data，同一个目录）。集群现有 PV do-nfs-pv 也是指向它。
+#
+# 为什么静态供给而不是动态 StorageClass：这台 NFS 没有装 CSI provisioner
+# （集群里没有 nfs-csi 组件），K8s 不会自动建 PV——所以要"手动建 PV + PVC 指名来绑"。
+#
+# 前置已完成的操作（一次性）：
+#   在 h100-server Pod 里 mkdir -p /workspace/data/prometheus && chmod 0777 ...
+#   （Prometheus 容器以非 root 运行；NFS root_squash 下目录属主 nobody/nogroup，
+#    0777 保证容器可写。实际卷 500G，这里声明 50Gi 只是 K8s 的逻辑配额）
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: prometheus-nfs-pv
+spec:
+  capacity:
+    storage: 50Gi            # K8s 逻辑容量（实际 NFS 卷 500G，占用取决于数据量）
+  accessModes:
+    - ReadWriteMany          # 多 Pod 同时读写（NFS 天然支持）
+    - ReadWriteOnce          # 必须列出：PVC 按字面匹配模式（RWX 不会"推断满足" RWO 请求），
+                             # Prometheus operator 的 PVC 默认请求 RWO——不写这条绑不上
+  persistentVolumeReclaimPolicy: Retain
+                             # PVC 删除后 PV 不回收、NFS 数据保留——指标历史不怕误删
+  storageClassName: prometheus-nfs
+                             # 自定义名，集群里没有这个名字的动态 provisioner →
+                             # PVC 指名它就只会绑到本静态 PV，绝不会误绑块存储
+  mountOptions:
+    - nconnect=8             # 单挂载并发 8 条 TCP（与集群现有 NFS 挂载一致，提高吞吐）
+    - hard                   # NFS 暂时不可达时挂起重试而非报 I/O 错（抓取不丢数据）
+  nfs:
+    server: 10.100.0.12      # VPC 内网地址，不经公网
+    path: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a/prometheus
+                             # export 下的子目录，与现有数据（hf/training/...）隔离

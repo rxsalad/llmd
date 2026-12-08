@@ -1,0 +1,12 @@
+# 底座声明（拷贝自 llm-d/guides/recipes/modelserver/base/single-host/default/kustomization.yaml，
+# 增加中文注释；仅供阅读，实际渲染用仓库原文件）
+# 底座 = "一个带探针、8000 端口、用 SA 的空模型服务器"——不含任何具体型号/引擎/GPU。
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - decode-deployment.yaml    # 本目录的 Deployment 骨架
+  - ../../../common           # 公共部分（../../recipes/modelserver/common：一个 ServiceAccount）
+
+configurations:
+  - namereference.yaml        # 名字引用修正规则（配合上层的 namePrefix）

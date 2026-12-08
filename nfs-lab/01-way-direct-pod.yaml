@@ -1,0 +1,20 @@
+# 方式一：Pod 直挂 NFS——完全没有 PV/PVC，volumes 里直接写 server/path
+# 特点：零管理开销，但 NFS 细节焊死在 Pod YAML 里；无绑定/回收/容量概念；
+#      多个 Pod 各写各的 path，谈不上"存储资源管理"——K8s 之外的用法
+apiVersion: v1
+kind: Pod
+metadata:
+  name: direct-nfs
+  namespace: nfs-lab
+spec:
+  restartPolicy: Never
+  containers:
+  - name: w
+    image: busybox
+    command: ["sh","-c","echo direct-$(date +%s) > /data/hello.txt && sleep 300"]
+    volumeMounts: [{name: d, mountPath: /data}]
+  volumes:
+  - name: d
+    nfs:
+      server: 10.100.0.12
+      path: /35310957/d0effffa-7098-4ee2-a498-80810845ea0a/nfslab/direct

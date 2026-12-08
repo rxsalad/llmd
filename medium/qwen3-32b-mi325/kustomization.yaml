@@ -1,0 +1,21 @@
+# Qwen3-32B 模型服务器（AMD MI325X，1 副本 TP=1）
+# 关键差异：amd-vllm 组件（ROCm 镜像 vllm-openai-rocm）+ AMD 资源/toleration/nodeSelector
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../llm-d/guides/recipes/modelserver/base/single-host/default
+components:
+  # 关键差异：amd-vllm 组件（镜像换成 vllm-openai-rocm 而非 vllm-openai）
+  - ../../llm-d/guides/recipes/modelserver/components/images/amd-vllm/release
+  - ../../llm-d/guides/recipes/modelserver/components/graceful-shutdown
+namePrefix: gw-qwen3-32b-
+labels:
+  - pairs:
+      llm-d.ai/guide: gw-qwen3-32b        # 入池标签（与 InferencePool selector 匹配）
+      llm-d.ai/model: Qwen3-32B
+      llm-d.ai/accelerator-variant: gpu
+      llm-d.ai/accelerator-vendor: amd
+    includeSelectors: true
+    includeTemplates: true
+patches:
+  - path: patch-vllm.yaml

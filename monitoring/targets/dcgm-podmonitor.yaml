@@ -1,0 +1,28 @@
+# DOKS 自带 NVIDIA DCGM exporter 的 PodMonitor —— GPU 指标接入 Prometheus
+#
+# 背景：do-node-agent-nvidia-dcgm-exporter（kube-system 的 DaemonSet，每台 GPU
+# 节点一个）在 podIP:8772/metrics 暴露 DCGM 指标（利用率/显存/温度/功耗/XID 错误，
+# 且带 per-pod 归属——能看到哪个 Pod 在用 GPU）。但 DOKS 没有为它建抓取配置，
+# Prometheus 不知道它的存在——本 PodMonitor 补上这条通道。
+# 验证：Prometheus 查询 DCGM_FI_DEV_GPU_UTIL / DCGM_FI_DEV_SM_CLOCK。
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: nvidia-dcgm
+  namespace: monitoring          # PodMonitor 须与 Prometheus 同 ns（operator 选择器约定）
+  labels:
+    release: promstack           # 双保险（0.6 已关 NilUsesHelmValues，全收）
+spec:
+  namespaceSelector:
+    matchNames:
+      - kube-system             # dcgm pods 在 kube-system
+  selector:
+    matchLabels:
+      app: do-node-agent-nvidia-dcgm-exporter   # DOKS ds 的 pod 标签（实测）
+  podMetricsEndpoints:
+    - port: metrics             # 容器端口名（8772，hostPort 同号）
+      path: /metrics
+      interval: 15s
+      honorLabels: true         # DCGM 自带的 pod/namespace（GPU 使用者归属）与
+                                # PodMonitor 的 target 标签（exporter 自己的）冲突时，
+                                # 以前者为准——否则被改名成 exported_pod/exported_namespace

@@ -1,0 +1,43 @@
+# Deployment 骨架（拷贝自 .../single-host/default/decode-deployment.yaml，增加中文注释）
+# 刻意留空所有"具体"的东西：镜像/命令/参数/资源/卷全靠上层组件和 overlay 填。
+# 底座只规定"什么形状"（8000 端口 + 探针端点 + SA 引用），不规定"什么内容"。
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: decode              # 无前缀名；上层 namePrefix 会加成 optimized-baseline-...-decode
+  labels:
+    llm-d.ai/role: decode   # 角色标签：decode（P/D 分离底座里会有对应的 prefill 角色）
+spec:
+  selector:
+    matchLabels:
+      llm-d.ai/role: decode
+  template:
+    metadata:
+      labels:
+        llm-d.ai/role: decode
+    spec:
+      serviceAccountName: sa   # 引用 common/ 里的 SA（namereference.yaml 保证前缀联动）
+      containers:
+        - name: modelserver
+          image: REPLACE_MODEL_SERVER_IMAGE   # ← 占位符：由组件层（gpu-vllm/amd-vllm/...）替换
+          command: []    # ← 留空：由 overlay patch 填（如 ["vllm","serve"]）
+          args: []       # ← 留空：模型名、TP、parser 等全在这层之上叠加
+          env: []        # ← 留空：HF_TOKEN 等
+          ports:
+            - name: modelserver
+              containerPort: 8000   # vLLM 服务端口——InferencePool 的 targetPorts: 8000 对应的就是它
+              protocol: TCP
+          # 三种探针的端点是底座规定的约定（上层必须遵守）：
+          livenessProbe:
+            httpGet:
+              path: /health       # 存活检查
+              port: modelserver
+          readinessProbe:
+            httpGet:
+              path: /v1/models    # 就绪检查（模型加载完成才能过）
+              port: modelserver
+          startupProbe:
+            httpGet:
+              path: /v1/models    # 启动检查（大模型加载/编译可能要几分钟，靠它兜住）
+              port: modelserver

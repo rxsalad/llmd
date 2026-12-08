@@ -1,0 +1,28 @@
+# 本实验专属的模型服务器 overlay（方案 B：Qwen3-8B + NFS 共享缓存，零下载）
+# 不引用官方 optimized-baseline overlay（其 namePrefix 无法剥离），
+# 直接引用底座 + 组件；模型/缓存/调度全在自己的 patch 里。
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # 底座：空模型服务器（Deployment 骨架 + 探针 + 公共 SA）
+  - ../../llm-d/guides/recipes/modelserver/base/single-host/default
+
+# 可插拔组件（原官方 overlay 也是引用这两个）
+components:
+  - ../../llm-d/guides/recipes/modelserver/components/images/gpu-vllm/release   # 占位镜像 → vllm-openai
+  - ../../llm-d/guides/recipes/modelserver/components/graceful-shutdown          # SIGTERM 优雅退出
+
+namePrefix: qwen3b-   # 渲染后资源名：qwen3b-decode、qwen3b-sa
+
+labels:
+  - pairs:
+      llm-d.ai/guide: qwen3b       # 覆盖官方 optimized-baseline——本实验专属的入池标识
+      llm-d.ai/model: Qwen3-8B     # 本实验的模型标识（NFS 缓存里现成有）
+      llm-d.ai/accelerator-variant: gpu      # 原官方 overlay 的硬件标签，自行声明
+      llm-d.ai/accelerator-vendor: nvidia
+    includeSelectors: true
+    includeTemplates: true
+
+patches:
+  - path: patch-vllm.yaml

@@ -1,0 +1,16 @@
+# 模型权重共享缓存 PVC —— 与 PV 配对（静态供给，本文件要手动 apply）
+# 与 prometheus/grafana 的 PVC 不同：模型服务器不是 operator 部署，
+# 没人替我们建 PVC——所以这对 PV/PVC 都由我们手写、都手动 apply。
+# 名下三块 PV（50/10/30Gi）靠容量 best-fit 区分，PVC 的 30Gi 只会绑 hf-cache-nfs-pv。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hf-cache
+  namespace: llm-d-basic1
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 30Gi
+  storageClassName: prometheus-nfs
