@@ -2,7 +2,7 @@
 
 > 承接 basic1.md（Standalone 基础全部完成）与 others.md（进阶实验规划）。
 > 本文件记录中级实验的实操过程。
-> 架构原理已拆出到 **gateway-arch.md**，概念背景见 **concepts.md**。
+> 架构原理已拆出到 **llmd-arch.md**，概念背景见 **concepts.md**。
 
 ## 目录
 
@@ -45,7 +45,7 @@ print('amd.com/gpu:', a.get('amd.com/gpu', 'NOT AVAILABLE'))"
 **进度**
 
 - [x] 实验一：Gateway 模式（多模型路由；选型定案：Istio 纯 Gateway 无 Mesh，
-      决策过程见 concepts.md 2.4.4）
+      决策过程见 llmd-arch.md 2.4.4）
       - [x] 第 1 步：安装 Istio（重装：只装 istiod，无默认 ingressgateway，Cilium 共存 ✅）
       - [x] 第 2 步：创建 Istio Gateway（medium1-inference-gateway；PROGRAMMED=True；专属 Envoy Pod
             Running；独立 NodePort Service 30080 外部可达 HTTP 404=监听正常）
@@ -109,7 +109,7 @@ nvidia.com/gpu 平行）；label `gpu-brand=amd` + `gpu-model=mi325x`（nodeSele
 
 ## 架构
 
-架构已单独拆出：**gateway-arch.md**（请求完整路径、两次 ext_proc 对照、
+架构已单独拆出：**llmd-arch.md**（请求完整路径、两次 ext_proc 对照、
 三组件分工、ext_proc 的"看到" vs "承载"、IPP 解决的问题）。
 
 ## 前置条件（对照 basic1.md 清理记录）
@@ -127,7 +127,7 @@ nvidia.com/gpu 平行）；label `gpu-brand=amd` + `gpu-model=mi325x`（nodeSele
 ## Gateway 选型（一句话版）
 
 **Istio 纯 Gateway（无 Mesh）**。完整决策过程（Cilium/agentgateway/EnvoyAI/Istio 四轮
-排查、CEL 排查、CRD 澄清）见 **concepts.md 2.4.4**。
+排查、CEL 排查、CRD 澄清）见 **llmd-arch.md 2.4.4**。
 
 ## 第 1 步：安装 Istio（实际只装 istiod 控制器；纯 Gateway 无 Mesh，不动 DOKS CRD）
 
@@ -188,7 +188,7 @@ istio-remote   istio.io/unmanaged-gateway     True   8s    ← Istio 自动注�
 
 **Gateway 是 Gateway API 的通用对象，不是 Istio 专属**——它成为 "Istio Gateway"，
 是因为 recipe 的 istio patch 把 `gatewayClassName` 设为 `istio`；换成别的
-gatewayClassName 就是别的网关，声明本身不用改（选型可轮换，见 concepts.md 2.4.4）。
+gatewayClassName 就是别的网关，声明本身不用改（选型可轮换，见 llmd-arch.md 2.4.4）。
 
 ### ① 用 llm-d 的配方（medium/gateway-istio/）
 
@@ -357,7 +357,7 @@ kubectl get pods -n ${NAMESPACE} -o wide
 ```
 InferencePool（CRD 对象）
 ├── selector: llm-d.ai/guide=gw-qwen3-8b     ← 圈定哪些 vLLM Pod 算我的人（第 5 步的 Model Server）
-└── endpointControllerRef → EPP              ← 谁替我调度（本步 chart 装的 EPP）
+└── endpointPickerRef → EPP              ← 谁替我调度（本步 chart 装的 EPP）
 ```
 
 一句话：**InferencePool = selector 圈定 Model Server + ref 指向 EPP**。
@@ -477,7 +477,7 @@ helm uninstall 不会回收，需手动清理。）
 
 ```bash
 kubectl get inferencepool -n ${NAMESPACE}
-# gw-qwen3-8b / gw-qwen3-32b，endpointControllerRef 指向各自的 EPP
+# gw-qwen3-8b / gw-qwen3-32b，endpointPickerRef 指向各自的 EPP
 helm ls -n ${NAMESPACE}    # 两个 release：llm-d-router-gateway-v1.0.0
 ```
 
@@ -497,11 +497,11 @@ helm ls -n ${NAMESPACE}    # 两个 release：llm-d-router-gateway-v1.0.0
 ```
 HTTPRoute（本步）
   └── backendRef: InferencePool gw-qwen3-8b（第 6 步）
-        └── endpointControllerRef → EPP
+        └── endpointPickerRef → EPP
               ↑ istiod 翻译 HTTPRoute 时，沿这条链把 EPP 接成该路由的 ext_proc ② 目标
 ```
 
-- HTTPRoute 里没有 EPP——"谁调度这个池"存在 Pool 对象的 `endpointControllerRef` 里
+- HTTPRoute 里没有 EPP——"谁调度这个池"存在 Pool 对象的 `endpointPickerRef` 里
 - 接线靠第 1 步开的 `ENABLE_GATEWAY_API_INFERENCE_EXTENSION`（GAIE 机制）：istiod
   认识"backendRef 是 InferencePool"，翻译路由时顺带插入指向 EPP 的 ext_proc
 - 没有这条 HTTPRoute，EPP 就是孤立的（Cilium 空转 500 的根因：不认识 InferencePool
