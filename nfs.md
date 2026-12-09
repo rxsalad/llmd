@@ -269,10 +269,11 @@ PV:
   mountOptions: [nfsvers=4.1, hard, nconnect=8]   # per-PV 自定义（SC 是集中式）
 ```
 
-**何时用**（不满足方式四、又不能用 in-tree 的场景）：
+**何时用**（不满足方式四、又不想用 in-tree 的场景）：
 ① 挂**export 根/现成目录**（动态供给会造新子目录，不是你要的那块）；
-② 节点没装 nfs-common（in-tree 静态会卡 ContainerCreating）但集群已有
-CSI 驱动；③ 需要 per-PV 的 mountOptions（SC 的 mountOptions 是该 SC 全体共享）。
+② 该集群的节点没装 nfs-common 且集群已有 CSI 驱动（如 SFO2 的 MI325 GPU
+节点不预装——DOKS 普通 Ubuntu 节点通常预装，别平移判断，先 `which mount.nfs`）；
+③ 需要 per-PV 的 mountOptions（SC 的 mountOptions 是该 SC 全体共享）。
 
 **实测案例**（跨集群引入远端 NFS）：NYC2 集群静态 PV `nfs-store-sfo2`
 （`spec.csi` → sfo2 区自建 NFS server）——PV 手写/空对空绑定、csi-nfs-node
