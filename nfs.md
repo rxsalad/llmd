@@ -250,6 +250,36 @@ kubectl get pv | grep pvc-
 观测点：失败时看三处——PVC Events（ProvisioningFailed 具体报错，如坑①③）、
 controller 日志（grpc error）、NFS 侧目录（建没建/建成什么名）。
 
+### 变体：静态 PV 走 CSI 挂载（第五形态，2026-12-08 实测补充）
+
+> 前四方式的矩阵把两个维度捆死了：**造卷方式**（人写 PV vs 驱动造）和
+> **挂载执行者**（kubelet in-tree vs CSI 插件）——方式一~三 前者+kubelet，
+> 方式四 后者+插件。但两维**正交**：**静态 PV 也可以走 CSI 挂载**——PV 手写、
+> `spec.csi` 指定驱动、绑定照旧空对空，只是挂载这一步交给 csi-nfs-node。
+
+```yaml
+PV:
+  storageClassName: ""          # 空对空静态绑定（方式二）
+  csi:                          # 挂载执行者 = CSI 驱动（方式四的挂载半边）
+    driver: nfs.csi.k8s.io
+    volumeHandle: <全集群唯一>
+    volumeAttributes:
+      server: <ip>
+      share: /export           # 直指 export 根或现成目录——不经驱动造子目录
+  mountOptions: [nfsvers=4.1, hard, nconnect=8]   # per-PV 自定义（SC 是集中式）
+```
+
+**何时用**（不满足方式四、又不能用 in-tree 的场景）：
+① 挂**export 根/现成目录**（动态供给会造新子目录，不是你要的那块）；
+② 节点没装 nfs-common（in-tree 静态会卡 ContainerCreating）但集群已有
+CSI 驱动；③ 需要 per-PV 的 mountOptions（SC 的 mountOptions 是该 SC 全体共享）。
+
+**实测案例**（跨集群引入远端 NFS）：NYC2 集群静态 PV `nfs-store-sfo2`
+（`spec.csi` → sfo2 区自建 NFS server）——PV 手写/空对空绑定、csi-nfs-node
+挂载，mountOptions（nconnect=8 等）实测生效（容器内 `mount` 输出确认）；
+nfs-common 全程不需要。全记录：`../../sn-training/environment/environment3.md`
+§"NYC2 跨区访问"（含跨区延迟/吞吐实测）。
+
 ### 四方式对比总表
 
 | | ① 直挂 | ② 裸静态 | ③ 带 SC 静态 | ④ 动态 |
@@ -261,6 +291,10 @@ controller 日志（grpc error）、NFS 侧目录（建没建/建成什么名）
 | 回收管理 | 无 | Retain 手动 | Retain 手动 | Delete/Retain 可选 |
 | 挂载执行者 | kubelet（in-tree） | kubelet（in-tree） | kubelet（in-tree） | CSI node 插件 |
 | 适用 | 调试/一次性 | 单一固定卷 | 少量固定卷+operator | 批量/多租户/频繁 |
+
+> 注：挂载执行者一列对①~③ 并非排他——静态 PV 写 `spec.csi` 即切到 CSI 插件
+> 挂载（"第五形态"变体，见上节）；④ 也不排斥"人写 PV"，只是通常不这么做。
+> 判据永远是字段本身：`.spec.nfs`=in-tree，`.spec.csi`=驱动（与开场判据一致）。
 
 ## 2. 场景决策
 
@@ -345,6 +379,7 @@ Delete=卷连 PV 一起销毁（工厂造的默认）。实测：动态 PVC 删�
 | | 谁造卷 | 谁挂卷 |
 |---|---|---|
 | 方式一~三（静态） | 没人造（手写 PV） | kubelet 独自（in-tree） |
+| **静态 PV + CSI（第五形态）** | **人写 PV（spec.csi）** | **驱动 node 侧（kubelet 转 gRPC）** |
 | 轻量 provisioner | 专门 deployment | **仍 kubelet**（in-tree） |
 | CSI 驱动（方式四） | 驱动 controller 侧 | 驱动 node 侧（DaemonSet，kubelet 转 gRPC） |
 
